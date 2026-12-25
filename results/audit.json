@@ -1,0 +1,22 @@
+{
+  "raw": 5400,
+  "normalized_unique": 5288,
+  "conflict_groups": 27,
+  "conflict_rows": 57,
+  "redundant_rows": 82,
+  "retained": 5261,
+  "csv_sha256": "1dfdde6bb169ad57aab4211ecf45a75a4111b774ab43932f6d39c349bfd92bde",
+  "raw_nulls": 0,
+  "raw_text_unique": 5305,
+  "categories": 29,
+  "words": {
+    "count": 5261.0,
+    "mean": 16.19197871127162,
+    "std": 15.540552259943448,
+    "min": 1.0,
+    "25%": 7.0,
+    "50%": 12.0,
+    "75%": 20.0,
+    "max": 184.0
+  }
+}

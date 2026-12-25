@@ -1,6 +1,56 @@
 # Klasifikasi Emosi dan Sentimen Ulasan Produk Tokopedia: Perbandingan IndoBERT dan Naive Bayes + TF-IDF pada Dataset PRDECT-ID
 
-Riset mini TIF1347 Kecerdasan Buatan, rumpun E, Deep Learning for NLP. Repositori ini disiapkan untuk kode Python, notebook mandiri, indeks pembagian data, prediksi setiap pengulangan, dan dokumentasi reproduksi. Paper IEEE dan slide berada di paket pengumpulan terpisah.
+**Riset Mini TIF1347 — Kecerdasan Buatan**  
+S1 Teknik Informatika, Universitas Muhammadiyah Surakarta | 2026  
+Rumpun E: Deep Learning for NLP
+
+## Anggota kelompok
+
+| No. | Nama | NIM |
+| --- | --- | --- |
+| 1 | Ikhsan Yusuf Hidayat | L200240175 |
+| 2 | Yoga Putra Aditama | L200240184 |
+| 3 | Alam Firmansyah | L200240212 |
+
+## Deskripsi penelitian
+
+Penelitian ini membandingkan model klasik berbasis TF-IDF dengan IndoBERT untuk mengklasifikasikan emosi dan sentimen ulasan produk Tokopedia dalam bahasa Indonesia. Kedua target dilatih secara terpisah. Evaluasi dilakukan pada set uji yang sama menggunakan macro-F1 sebagai metrik utama dan akurasi sebagai metrik pendukung.
+
+**Tujuan:** mengukur keunggulan dan keterbatasan setiap pendekatan secara terukur, termasuk melalui analisis kesalahan dan perbandingan berpasangan.
+
+## Alur eksperimen
+
+```mermaid
+flowchart TD
+    A[Dataset PRDECT-ID] --> B[Normalisasi dan audit data]
+    B --> C[Split train, validation, test]
+    C --> D[TF-IDF dan NB/LR]
+    C --> E[IndoBERT P1 dan LEM]
+    D --> F[Evaluasi pada test set tetap]
+    E --> F
+    F --> G[Macro-F1, akurasi, confusion matrix]
+    G --> H[Analisis kesalahan dan bootstrap]
+```
+
+## Struktur repositori
+
+```text
+PREDECT-ID-AI2026/
+├── data/          # Sumber dataset dan metadata
+├── src/           # Modul pengolahan data, model, evaluasi
+├── notebooks/     # Notebook Google Colab
+├── results/       # Prediksi, metrik, tabel dan visualisasi
+├── docs/          # Dokumentasi penelitian dan referensi
+├── tests/         # Pengujian kode
+├── run.py         # Menjalankan eksperimen
+├── verify.py      # Verifikasi hasil tersimpan
+├── audit_paper.py # Audit angka dalam paper
+├── requirements.txt
+├── CONTRIBUTING.md
+└── README.md
+```
+
+Struktur tersebut berlaku setelah seluruh kontribusi digabungkan ke `main`.
 
 ## Ringkasan hasil uji
 
@@ -16,9 +66,26 @@ Macro-F1 pada 790 ulasan uji yang sama, dalam rerata ± simpangan baku tiga peng
 
 Selisih P1 terhadap Naive Bayes mencapai 7,54 poin persentase pada emosi dan 1,66 poin pada sentimen. Dengan koreksi Bonferroni untuk enam perbandingan, selisih emosi signifikan (p = 0,0018). Selisih sentimen belum signifikan (p = 0,0942). Selisih dihitung sebelum pembulatan. Sebanyak 778 dari 845 kesalahan emosi P1 masih mempertahankan polaritas. Jalankan `python audit_paper.py` untuk menelusuri angka dalam tabel dan analisis kesalahan dari CSV.
 
+### Visualisasi hasil
+
+Confusion matrix emosi:
+
+![Confusion matrix emosi](results/cm_Emotion.png)
+
+Confusion matrix sentimen:
+
+![Confusion matrix sentimen](results/cm_Sentiment.png)
+
+Visualisasi tersebut tersedia setelah file evaluasi masuk ke branch `main`.
+
 ## Mulai dari sini
 
-1. Clone repositori. Buka direktori repositori di VS Code. Terminal harus berada satu tingkat dengan `run.py`.
+1. Setelah semua branch digabungkan ke `main`, clone repositori berikut dan buka foldernya di VS Code. Terminal harus berada satu tingkat dengan `run.py`.
+
+   ```bash
+   git clone https://github.com/ikhsanyusuf777/PREDECT-ID-AI2026.git
+   cd PREDECT-ID-AI2026
+   ```
 2. Untuk melihat hasil yang sudah dihitung, buka `results/summary.csv` dan `results/paired_bootstrap.csv`. Jalankan `python verify.py` untuk menghitung ulang metrik langsung dari prediksi secara luring. Langkah ini hanya membutuhkan Python, tanpa instalasi paket atau pelatihan ulang.
 3. Untuk melatih ulang di Google Colab, unggah `notebooks/PRDECT_ID_Colab.ipynb` ke [Colab](https://colab.research.google.com/) dan pilih **Run all** dalam sesi baru. Sel kode menuliskan modul, mengambil data Kaggle, memeriksa versi, melatih model dan mengemas keluaran. Internet diperlukan. GPU bisa dipilih melalui menu Runtime. Gunakan notebook ini juga untuk Kaggle dengan internet aktif.
 4. Untuk menjalankan ulang di komputer sendiri, ikuti perintah di bawah. Simpan salinan hasil lama jika ingin membandingkannya. Proses menulis ulang folder `results`.
@@ -115,9 +182,20 @@ Pembagian berikut merupakan penugasan, bukan klaim bahwa anggota telah menyelesa
 | Ikhsan Yusuf Hidayat (L200240175) | IndoBERT P1/LEM, tokenisasi, fine-tuning dan integrasi | `src/features.py`, `src/finetune.py`, `src/token_audit.py`, `run.py` |
 | Yoga Putra Aditama (L200240184) | Evaluasi, visualisasi, verifikasi, pengujian dan dokumentasi | `src/evaluate.py`, `src/plots.py`, `verify.py`, `audit_paper.py`, `tests/`, `notebooks/` |
 
+### Pembagian branch
+
+| Branch | Penanggung jawab |
+| --- | --- |
+| `data-baseline` | Alam Firmansyah |
+| `model-indobert` | Ikhsan Yusuf Hidayat |
+| `evaluasi-dokumentasi` | Yoga Putra Aditama |
+| `main` | Integrasi bersama melalui pull request |
+
+Setiap anggota melakukan commit melalui akun masing-masing sesuai pekerjaan nyata. Setelah perubahan ditinjau, gabungkan ketiga branch ke `main` dan uji program secara keseluruhan.
+
 ## Naskah dan pengumpulan
 
-Paper IEEE, source LaTeX/Word, slide, dan dokumen peer review berada di paket pengumpulan terpisah. Isi nama, nomor kelompok, afiliasi, email, URL GitHub publik dan CRediT aktual. Pastikan PDF dan source konsisten, periksa similarity (maksimal 20% di luar daftar pustaka) dan tanggapi masukan peer review asli.
+Paper IEEE, source LaTeX/Word, slide, laporan similarity, dan tanggapan peer review dikumpulkan terpisah sesuai ketentuan dosen. Lengkapi nomor kelompok, email, URL GitHub publik dan CRediT aktual pada paper. Pastikan PDF dan source konsisten, periksa similarity (maksimal 20% di luar daftar pustaka) dan tanggapi masukan peer review asli.
 
 ## Pengungkapan AI
 

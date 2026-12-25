@@ -1,0 +1,9 @@
+{
+  "model": "indobenchmark/indobert-base-p1",
+  "revision": "c2cd0b51ddce6580eb35263b39b0a1e5fb0a39e2",
+  "max_length": 96,
+  "at_cap": 85,
+  "device": "cpu",
+  "seconds": 881.856900456,
+  "threads": 6
+}

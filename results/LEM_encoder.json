@@ -1,0 +1,9 @@
+{
+  "model": "indolem/indobert-base-uncased",
+  "revision": "7ccb3cd0f5b08ffbaa465aade22328e8600e23eb",
+  "max_length": 96,
+  "at_cap": 96,
+  "device": "cpu",
+  "threads": 1,
+  "seconds": 678.6724889760001
+}
