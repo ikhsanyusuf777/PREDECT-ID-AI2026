@@ -1,5 +1,15 @@
-# Object file
-*.o
-
-# Ada Library Information
-*.ali
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+cache/
+data/*.csv
+data/*.zip
+*.pt
+*.bin
+*.aux
+*.log
+*.out
+*.synctex.gz
+.env
+kaggle.json
