@@ -1,0 +1,16 @@
+{
+  "P1": {
+    "length_limit": 96,
+    "n": 5261,
+    "exactly": 3,
+    "truncated": 82,
+    "maximum": 256
+  },
+  "LEM": {
+    "length_limit": 96,
+    "n": 5261,
+    "exactly": 1,
+    "truncated": 95,
+    "maximum": 264
+  }
+}
