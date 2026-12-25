@@ -1,0 +1,220 @@
+TY  - JOUR
+TI  - PRDECT-ID: Indonesian product reviews dataset for emotions classification tasks
+AU  - Sutoyo, Rhio
+AU  - Achmad, Said
+AU  - Chowanda, Andry
+AU  - Andangsari, Esther Widhi
+AU  - Isa, Sani M.
+PY  - 2022
+JO  - Data in Brief
+VL  - 44
+SP  - 108554
+DO  - 10.1016/j.dib.2022.108554
+UR  - https://doi.org/10.1016/j.dib.2022.108554
+ER  - 
+
+TY  - DATA
+TI  - PRDECT-ID: Indonesian Emotion Classification
+AU  - Dumlao, Jocelyn
+PY  - 2023
+T2  - Kaggle
+VL  - 1
+UR  - https://www.kaggle.com/datasets/jocelyndumlao/prdect-id-indonesian-emotion-classification
+ER  - 
+
+TY  - DATA
+TI  - Product Reviews Dataset for Emotions Classification Tasks - Indonesian (PRDECT-ID) Dataset
+AU  - Sutoyo, Rhio
+AU  - Chowanda, Andry
+AU  - Achmad, Said
+AU  - Andangsari, Esther Widhi
+AU  - Isa, Sani M.
+AU  - Soetandar, Jason Pratama
+AU  - Andres, Jomari Rasheed
+AU  - Richard, Richard
+AU  - Hadiwijaya, Michael Andrew
+AU  - Andrews, Darryl
+AU  - Pirdaus, Felix Putra
+PY  - 2022
+T2  - Mendeley Data
+VL  - 1
+DO  - 10.17632/574v66hf2v.1
+UR  - https://doi.org/10.17632/574v66hf2v.1
+ER  - 
+
+TY  - CONF
+TI  - BERT: Pre-training of deep bidirectional transformers for language understanding
+AU  - Devlin, Jacob
+AU  - Chang, Ming-Wei
+AU  - Lee, Kenton
+AU  - Toutanova, Kristina
+PY  - 2019
+T2  - Proc. NAACL-HLT
+VL  - 1
+SP  - 4171
+EP  - 4186
+DO  - 10.18653/v1/N19-1423
+UR  - https://doi.org/10.18653/v1/N19-1423
+ER  - 
+
+TY  - CONF
+TI  - IndoNLU: Benchmark and resources for evaluating Indonesian natural language understanding
+AU  - Wilie, Bryan
+AU  - Vincentio, Karissa
+AU  - Winata, Genta Indra
+AU  - Cahyawijaya, Samuel
+AU  - Li, Xiaohong
+AU  - Lim, Zhi Yuan
+AU  - Soleman, Sidik
+AU  - Mahendra, Rahmad
+AU  - Fung, Pascale
+AU  - Bahar, Syafri
+AU  - Purwarianti, Ayu
+PY  - 2020
+T2  - Proc. AACL-IJCNLP
+SP  - 843
+EP  - 857
+DO  - 10.18653/v1/2020.aacl-main.85
+UR  - https://doi.org/10.18653/v1/2020.aacl-main.85
+ER  - 
+
+TY  - CONF
+TI  - IndoLEM and IndoBERT: A benchmark dataset and pre-trained language model for Indonesian NLP
+AU  - Koto, Fajri
+AU  - Rahimi, Afshin
+AU  - Lau, Jey Han
+AU  - Baldwin, Timothy
+PY  - 2020
+T2  - Proc. 28th Int. Conf. Comput. Linguistics (COLING)
+SP  - 757
+EP  - 770
+DO  - 10.18653/v1/2020.coling-main.66
+UR  - https://doi.org/10.18653/v1/2020.coling-main.66
+ER  - 
+
+TY  - CONF
+TI  - Thumbs up? Sentiment classification using machine learning techniques
+AU  - Pang, Bo
+AU  - Lee, Lillian
+AU  - Vaithyanathan, Shivakumar
+PY  - 2002
+T2  - Proc. EMNLP
+SP  - 79
+EP  - 86
+DO  - 10.3115/1118693.1118704
+UR  - https://doi.org/10.3115/1118693.1118704
+ER  - 
+
+TY  - CONF
+TI  - Baselines and bigrams: Simple, good sentiment and topic classification
+AU  - Wang, Sida
+AU  - Manning, Christopher
+PY  - 2012
+T2  - Proc. 50th Annu. Meeting Assoc. Comput. Linguistics
+VL  - 2
+SP  - 90
+EP  - 94
+UR  - https://aclanthology.org/P12-2018/
+ER  - 
+
+TY  - CONF
+TI  - Sentiment analysis on Tokopedia product reviews using natural language processing
+AU  - Hadiwijaya, Michael Andrew
+AU  - Pirdaus, Felix Putra
+AU  - Andrews, Darryl
+AU  - Achmad, Said
+AU  - Sutoyo, Rhio
+PY  - 2023
+T2  - Proc. Int. Conf. Informatics, Multimedia, Cyber and Informations System (ICIMCIS)
+SP  - 380
+EP  - 386
+DO  - 10.1109/ICIMCIS60089.2023.10348996
+UR  - https://doi.org/10.1109/ICIMCIS60089.2023.10348996
+ER  - 
+
+TY  - JOUR
+TI  - Emotion detection using contextual embeddings for Indonesian product review texts on e-commerce platform
+AU  - Ariyanto, Amelia Devi Putri
+AU  - Fikriah, Fari Katul
+AU  - Setyawan, Arif Fitra
+PY  - 2024
+JO  - Pixel: Jurnal Ilmiah Komputer Grafis
+VL  - 17
+IS  - 1
+SP  - 179
+EP  - 185
+DO  - 10.51903/pixel.v17i1.2010
+UR  - https://doi.org/10.51903/pixel.v17i1.2010
+ER  - 
+
+TY  - JOUR
+TI  - Perbandingan TF-IDF dan Sentence-IndoBERT untuk klasifikasi emosi ulasan produk Indonesia
+AU  - Kastomo Putro, Miko
+AU  - Ardiansyah, Mursyid
+PY  - 2026
+JO  - Jutisi: Jurnal Ilmiah Teknik Informatika dan Sistem Informasi
+VL  - 15
+IS  - 4
+SP  - 1625
+EP  - 1638
+DO  - 10.35889/jutisi.v15i4.3872
+UR  - https://doi.org/10.35889/jutisi.v15i4.3872
+ER  - 
+
+TY  - UNPB
+TI  - Leveraging IndoBERT and DistilBERT for Indonesian emotion classification in e-commerce reviews
+AU  - Christian, William
+AU  - Adamlu, Daniel
+AU  - Yu, Adrian
+AU  - Suhartono, Derwin
+PY  - 2025
+T2  - arXiv preprint arXiv:2509.14611
+DO  - 10.48550/arXiv.2509.14611
+UR  - https://doi.org/10.48550/arXiv.2509.14611
+ER  - 
+
+TY  - JOUR
+TI  - Klasifikasi emosi pelanggan pada ulasan marketplace Indonesia berbasis integrasi fitur teks dan metadata produk dengan pendekatan machine learning
+AU  - Nusantara, Lingga
+AU  - Dewi, Renny Sari
+PY  - 2026
+JO  - Jurnal Teknologi Informasi dan Multimedia
+VL  - 8
+IS  - 4
+SP  - 1086
+EP  - 1097
+DO  - 10.35746/jtim.v8i4.1240
+UR  - https://doi.org/10.35746/jtim.v8i4.1240
+ER  - 
+
+TY  - CONF
+TI  - LoRA: Low-rank adaptation of large language models
+AU  - Hu, Edward J.
+AU  - Shen, Yelong
+AU  - Wallis, Phillip
+AU  - Allen-Zhu, Zeyuan
+AU  - Li, Yuanzhi
+AU  - Wang, Shean
+AU  - Wang, Lu
+AU  - Chen, Weizhu
+PY  - 2022
+T2  - Proc. Int. Conf. Learning Representations (ICLR)
+UR  - https://openreview.net/forum?id=nZeVKeeFYf9
+ER  - 
+
+TY  - CONF
+TI  - The hitchhiker’s guide to testing statistical significance in natural language processing
+AU  - Dror, Rotem
+AU  - Baumer, Gili
+AU  - Shlomov, Segev
+AU  - Reichart, Roi
+PY  - 2018
+T2  - Proc. 56th Annu. Meeting Assoc. Comput. Linguistics
+VL  - 1
+SP  - 1383
+EP  - 1392
+DO  - 10.18653/v1/P18-1128
+UR  - https://doi.org/10.18653/v1/P18-1128
+ER  - 
+
+

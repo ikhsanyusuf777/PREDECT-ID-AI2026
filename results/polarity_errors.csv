@@ -1,0 +1,16 @@
+task,method,seed,errors,same_polarity,opposite_polarity
+Emotion,LEM,17,351,275,76
+Emotion,LEM,42,346,263,83
+Emotion,LEM,71,336,248,88
+Emotion,LR,17,308,271,37
+Emotion,LR,42,311,273,38
+Emotion,LR,71,309,271,38
+Emotion,NB,17,326,282,44
+Emotion,NB,42,329,274,55
+Emotion,NB,71,340,286,54
+Emotion,NB_uni,17,372,283,89
+Emotion,NB_uni,42,369,272,97
+Emotion,NB_uni,71,343,274,69
+Emotion,P1,17,283,263,20
+Emotion,P1,42,265,241,24
+Emotion,P1,71,297,274,23
