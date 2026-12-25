@@ -1,0 +1,95 @@
+Tabel IV dan selisih pada Tabel V
+Emotion    LEM     macro-F1 0.5082  SD 0.0045  akurasi 0.5641
+Emotion    LR      macro-F1 0.5465  SD 0.0052  akurasi 0.6084
+Emotion    NB      macro-F1 0.5212  SD 0.0132  akurasi 0.5802
+Emotion    NB_uni  macro-F1 0.4770  SD 0.0067  akurasi 0.5426
+Emotion    P1      macro-F1 0.5966  SD 0.0324  akurasi 0.6435
+Sentiment  LEM     macro-F1 0.9056  SD 0.0037  akurasi 0.9059
+Sentiment  LR      macro-F1 0.9568  SD 0.0022  akurasi 0.9570
+Sentiment  NB      macro-F1 0.9555  SD 0.0034  akurasi 0.9557
+Sentiment  NB_uni  macro-F1 0.9373  SD 0.0026  akurasi 0.9376
+Sentiment  P1      macro-F1 0.9721  SD 0.0025  akurasi 0.9722
+OK. 23.700 prediksi, 30 pengulangan, 10 ringkasan, dan 6 selisih cocok.
+Gunakan python run.py evaluate untuk menghitung ulang seluruh bootstrap.
+
+Tabel I. Distribusi label
+Anger {'raw': 699, 'clean': 664, 'train': 464, 'validation': 100, 'test': 100}
+Fear {'raw': 920, 'clean': 890, 'train': 623, 'validation': 133, 'test': 134}
+Happy {'raw': 1770, 'clean': 1746, 'train': 1222, 'validation': 262, 'test': 262}
+Love {'raw': 809, 'clean': 793, 'train': 555, 'validation': 119, 'test': 119}
+Sadness {'raw': 1202, 'clean': 1168, 'train': 818, 'validation': 175, 'test': 175}
+Negative {'raw': 2821, 'clean': 2722, 'train': 1905, 'validation': 408, 'test': 409}
+Positive {'raw': 2579, 'clean': 2539, 'train': 1777, 'validation': 381, 'test': 381}
+
+Tabel VI. F1 per label (rerata dan SD tiga seed)
+Anger NB 0.363 +/- 0.020 | LR 0.405 +/- 0.030 | P1 0.549 +/- 0.031 | LEM 0.357 +/- 0.068 | NB_uni 0.381 +/- 0.031
+Fear NB 0.406 +/- 0.007 | LR 0.436 +/- 0.003 | P1 0.424 +/- 0.006 | LEM 0.370 +/- 0.039 | NB_uni 0.367 +/- 0.008
+Happy NB 0.780 +/- 0.007 | LR 0.804 +/- 0.005 | P1 0.825 +/- 0.006 | LEM 0.741 +/- 0.014 | NB_uni 0.729 +/- 0.025
+Love NB 0.524 +/- 0.040 | LR 0.521 +/- 0.005 | P1 0.613 +/- 0.113 | LEM 0.550 +/- 0.023 | NB_uni 0.415 +/- 0.019
+Sadness NB 0.533 +/- 0.007 | LR 0.566 +/- 0.003 | P1 0.573 +/- 0.031 | LEM 0.522 +/- 0.031 | NB_uni 0.493 +/- 0.042
+Negative NB 0.959 +/- 0.003 | LR 0.959 +/- 0.002 | P1 0.973 +/- 0.002 | LEM 0.910 +/- 0.007 | NB_uni 0.941 +/- 0.003
+Positive NB 0.952 +/- 0.004 | LR 0.954 +/- 0.002 | P1 0.971 +/- 0.003 | LEM 0.902 +/- 0.003 | NB_uni 0.933 +/- 0.003
+
+Gambar 1 dan analisis kesalahan. Total tiga seed
+NB. Galat emosi 995, polaritas sama 842 (84.6%), lintas polaritas 153. Love ke Happy 174/357.
+  Galat sentimen positif ke negatif 92 dan negatif ke positif 13
+LR. Galat emosi 928, polaritas sama 815 (87.8%), lintas polaritas 113. Love ke Happy 190/357.
+  Galat sentimen positif ke negatif 79 dan negatif ke positif 23
+P1. Galat emosi 845, polaritas sama 778 (92.1%), lintas polaritas 67. Love ke Happy 156/357.
+  Galat sentimen positif ke negatif 31 dan negatif ke positif 35
+LEM. Galat emosi 1033, polaritas sama 786 (76.1%), lintas polaritas 247. Love ke Happy 166/357.
+  Galat sentimen positif ke negatif 119 dan negatif ke positif 104
+NB_uni. Galat emosi 1084, polaritas sama 829 (76.5%), lintas polaritas 255. Love ke Happy 218/357.
+  Galat sentimen positif ke negatif 109 dan negatif ke positif 39
+Contoh P1. Indeks asli berbasis nol, tanpa menyalin teks.
+329 17 Love Happy
+329 42 Love Happy
+329 71 Love Happy
+849 17 Sadness Fear
+849 42 Sadness Fear
+849 71 Sadness Fear
+
+Tabel VII. Galat emosi gabungan, pembilang dan penyebut
+anger False LEM n rata-rata 690.0, 837/2070 = 40.4%
+anger False LR n rata-rata 690.0, 723/2070 = 34.9%
+anger False NB n rata-rata 690.0, 784/2070 = 37.9%
+anger False P1 n rata-rata 690.0, 718/2070 = 34.7%
+anger True LEM n rata-rata 100.0, 196/300 = 65.3%
+anger True LR n rata-rata 100.0, 205/300 = 68.3%
+anger True NB n rata-rata 100.0, 211/300 = 70.3%
+anger True P1 n rata-rata 100.0, 127/300 = 42.3%
+informal False LEM n rata-rata 437.0, 488/1311 = 37.2%
+informal False LR n rata-rata 437.0, 438/1311 = 33.4%
+informal False NB n rata-rata 437.0, 471/1311 = 35.9%
+informal False P1 n rata-rata 437.0, 395/1311 = 30.1%
+informal True LEM n rata-rata 353.0, 545/1059 = 51.5%
+informal True LR n rata-rata 353.0, 490/1059 = 46.3%
+informal True NB n rata-rata 353.0, 524/1059 = 49.5%
+informal True P1 n rata-rata 353.0, 450/1059 = 42.5%
+product_seen False LEM n rata-rata 83.0, 113/249 = 45.4%
+product_seen False LR n rata-rata 83.0, 109/249 = 43.8%
+product_seen False NB n rata-rata 83.0, 118/249 = 47.4%
+product_seen False P1 n rata-rata 83.0, 87/249 = 34.9%
+product_seen True LEM n rata-rata 707.0, 920/2121 = 43.4%
+product_seen True LR n rata-rata 707.0, 819/2121 = 38.6%
+product_seen True NB n rata-rata 707.0, 877/2121 = 41.3%
+product_seen True P1 n rata-rata 707.0, 758/2121 = 35.7%
+rating_conflict False LEM n rata-rata 786.0, 1025/2358 = 43.5%
+rating_conflict False LR n rata-rata 786.0, 919/2358 = 39.0%
+rating_conflict False NB n rata-rata 786.0, 989/2358 = 41.9%
+rating_conflict False P1 n rata-rata 786.0, 840/2358 = 35.6%
+rating_conflict True LEM n rata-rata 4.0, 8/12 = 66.7%
+rating_conflict True LR n rata-rata 4.0, 9/12 = 75.0%
+rating_conflict True NB n rata-rata 4.0, 6/12 = 50.0%
+rating_conflict True P1 n rata-rata 4.0, 5/12 = 41.7%
+short False LEM n rata-rata 637.0, 849/1911 = 44.4%
+short False LR n rata-rata 637.0, 787/1911 = 41.2%
+short False NB n rata-rata 637.0, 843/1911 = 44.1%
+short False P1 n rata-rata 637.0, 722/1911 = 37.8%
+short True LEM n rata-rata 153.0, 184/459 = 40.1%
+short True LR n rata-rata 153.0, 141/459 = 30.7%
+short True NB n rata-rata 153.0, 152/459 = 33.1%
+short True P1 n rata-rata 153.0, 123/459 = 26.8%
+
+Catatan. Keanggotaan subkelompok bersumber dari error_groups.csv.
+Untuk membentuk ulang kelompok dari ulasan asli serta mengulang bootstrap, gunakan python run.py evaluate.
