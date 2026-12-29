@@ -1,10 +1,10 @@
-# Klasifikasi Emosi dan Sentimen Ulasan Produk Tokopedia: Perbandingan IndoBERT dan Naive Bayes + TF-IDF pada Dataset PRDECT-ID
+﻿# Klasifikasi Emosi dan Sentimen Ulasan Produk Tokopedia: Perbandingan IndoBERT dan Naive Bayes + TF-IDF pada Dataset PRDECT-ID
 
-**Riset Mini TIF1347 — Kecerdasan Buatan**  
+**Riset Mini TIF1347 â€” Kecerdasan Buatan**  
 S1 Teknik Informatika, Universitas Muhammadiyah Surakarta | 2026  
 Rumpun E: Deep Learning for NLP
 
-[Notebook Google Colab](notebooks/PRDECT_ID_Colab.ipynb) · [Hasil eksperimen](results/summary.csv) · [Paper IEEE](pengumpulan/Paper_PRDECT_ID_IEEE_Revisi.pdf) · [Berkas pengumpulan](pengumpulan/) · [Ketentuan dosen](docs/Ketentuan_Tugas.md)
+[Notebook Google Colab](notebooks/PRDECT_ID_Colab.ipynb) Â· [Hasil eksperimen](results/summary.csv) Â· [Paper IEEE](pengumpulan/Paper_PRDECT_ID_IEEE_Revisi.pdf) Â· [Berkas pengumpulan](pengumpulan/) Â· [Ketentuan dosen](docs/Ketentuan_Tugas.md)
 
 ## Anggota kelompok
 
@@ -38,34 +38,34 @@ flowchart TD
 
 ```text
 PREDECT-ID-AI2026/
-├── data/          # Sumber dataset dan metadata
-├── src/           # Modul pengolahan data, model, evaluasi
-├── notebooks/     # Notebook Google Colab
-├── results/       # Prediksi, metrik, tabel dan visualisasi
-├── docs/          # Dokumentasi penelitian dan referensi
-├── tests/         # Pengujian kode
-├── pengumpulan/   # Paper IEEE, source LaTeX, slide dan hasil peer review
-├── run.py         # Menjalankan eksperimen
-├── verify.py      # Verifikasi hasil tersimpan
-├── audit_paper.py # Audit angka dalam paper
-├── requirements.txt
-├── CONTRIBUTING.md
-└── README.md
+â”œâ”€â”€ data/          # Sumber dataset dan metadata
+â”œâ”€â”€ src/           # Modul pengolahan data, model, evaluasi
+â”œâ”€â”€ notebooks/     # Notebook Google Colab
+â”œâ”€â”€ results/       # Prediksi, metrik, tabel dan visualisasi
+â”œâ”€â”€ docs/          # Dokumentasi penelitian dan referensi
+â”œâ”€â”€ tests/         # Pengujian kode
+â”œâ”€â”€ pengumpulan/   # Paper IEEE, source LaTeX, slide dan hasil peer review
+â”œâ”€â”€ run.py         # Menjalankan eksperimen
+â”œâ”€â”€ verify.py      # Verifikasi hasil tersimpan
+â”œâ”€â”€ audit_paper.py # Audit angka dalam paper
+â”œâ”€â”€ requirements.txt
+â”œâ”€â”€ CONTRIBUTING.md
+â””â”€â”€ README.md
 ```
 
 Seluruh bagian data, model, evaluasi, dan dokumentasi telah digabungkan ke `main` melalui pull request.
 
 ## Ringkasan hasil uji
 
-Macro-F1 pada 790 ulasan uji yang sama, dalam rerata ± simpangan baku tiga pengulangan.
+Macro-F1 pada 790 ulasan uji yang sama, dalam rerata Â± simpangan baku tiga pengulangan.
 
 | Model | Emosi | Sentimen |
 | --- | ---: | ---: |
-| Naive Bayes + TF-IDF | 0,5212 ± 0,0132 | 0,9555 ± 0,0034 |
-| Regresi logistik + TF-IDF | 0,5465 ± 0,0052 | 0,9577 ± 0,0029 |
-| IndoBERT P1 | **0,6164 ± 0,0126** | **0,9725 ± 0,0026** |
-| IndoBERT LEM | 0,5258 ± 0,0072 | 0,9078 ± 0,0066 |
-| Ablasi NB unigram | 0,4744 ± 0,0068 | 0,9343 ± 0,0020 |
+| Naive Bayes + TF-IDF | 0,5212 Â± 0,0132 | 0,9555 Â± 0,0034 |
+| Regresi logistik + TF-IDF | 0,5465 Â± 0,0052 | 0,9577 Â± 0,0029 |
+| IndoBERT P1 | **0,6164 Â± 0,0126** | **0,9725 Â± 0,0026** |
+| IndoBERT LEM | 0,5258 Â± 0,0072 | 0,9078 Â± 0,0066 |
+| Ablasi NB unigram | 0,4744 Â± 0,0068 | 0,9343 Â± 0,0020 |
 
 Konfigurasi revisi utama: 96 token, maksimal 12 epoch, delapan kandidat per grid dan tiga seed (17, 42, 71). P1 mengungguli NB pada emosi sebesar 9,52 poin (p terkoreksi 0,0008) dan LR sebesar 6,99 poin (p 0,0040); pada sentimen selisih 1,71 dan 1,49 poin tidak signifikan setelah koreksi atas delapan kontras (p 0,1096 dan 0,2600). Sebanyak 748 dari 833 kesalahan emosi P1 mempertahankan polaritas. Uji P1 vs LR bersifat eksploratif pascareview. Jalankan `python audit_paper.py` untuk audit angka.
 
@@ -93,26 +93,26 @@ Kedua visualisasi tersedia di branch `main`.
 
 ## Panduan menjalankan program (drag and drop)
 
-### A. Google Colab — cara paling mudah
+### A. Google Colab â€” cara paling mudah
 
 Tidak perlu clone repository atau memasang library secara manual jika seluruh sel persiapan notebook berhasil dijalankan.
 
 1. Buka [repository GitHub](https://github.com/ikhsanyusuf777/PREDECT-ID-AI2026) pada branch `main` setelah semua kontribusi digabungkan.
 2. Buka folder `notebooks`, pilih file `PRDECT_ID_Colab.ipynb`, lalu klik ikon **Download raw file**. Jika sudah memiliki file notebook dari paket proyek, gunakan file tersebut.
-3. Buka [Google Colab](https://colab.research.google.com/), pilih **File → Upload notebook** atau tab **Upload** pada dialog pembuka.
+3. Buka [Google Colab](https://colab.research.google.com/), pilih **File â†’ Upload notebook** atau tab **Upload** pada dialog pembuka.
 4. Buka File Explorer, lalu **drag and drop** file `PRDECT_ID_Colab.ipynb` ke area upload notebook. Jika area tersebut tidak tersedia, klik **Choose File** dan pilih notebook yang sama. Jangan unggah ZIP proyek sebagai notebook.
-5. Setelah notebook terbuka, pilih **Runtime → Change runtime type → T4 GPU** jika tersedia, lalu simpan pengaturan.
-6. Klik **Runtime → Run all** untuk menjalankan seluruh sel secara berurutan dari awal sampai akhir. Notebook menyiapkan modul, memasang dependensi, mengambil data Kaggle, menjalankan eksperimen, serta mengemas hasil. Koneksi internet diperlukan.
+5. Setelah notebook terbuka, pilih **Runtime â†’ Change runtime type â†’ T4 GPU** jika tersedia, lalu simpan pengaturan.
+6. Klik **Runtime â†’ Run all** untuk menjalankan seluruh sel secara berurutan dari awal sampai akhir. Notebook menyiapkan modul, memasang dependensi, mengambil data Kaggle, menjalankan eksperimen, serta mengemas hasil. Koneksi internet diperlukan.
 7. Setelah selesai, periksa tabel dan grafik pada keluaran notebook. Unduh arsip hasil yang dibuat notebook melalui panel **Files** agar hasil tidak hilang ketika runtime berakhir.
 
 > Pelatihan ulang memerlukan waktu dan sumber daya komputasi. GPU gratis bergantung pada ketersediaan Colab; hasil dapat sedikit berbeda menurut lingkungan eksekusi.
 
 ### B. Melihat hasil tanpa pelatihan ulang (VS Code)
 
-1. Pada branch `main` GitHub, klik **Code → Download ZIP**, lalu ekstrak ZIP melalui File Explorer.
-2. Buka VS Code. Drag and drop folder proyek hasil ekstraksi yang berisi `run.py` dan `verify.py` ke jendela VS Code untuk membuka folder tersebut. Alternatifnya pilih **File → Open Folder**.
+1. Pada branch `main` GitHub, klik **Code â†’ Download ZIP**, lalu ekstrak ZIP melalui File Explorer.
+2. Buka VS Code. Drag and drop folder proyek hasil ekstraksi yang berisi `run.py` dan `verify.py` ke jendela VS Code untuk membuka folder tersebut. Alternatifnya pilih **File â†’ Open Folder**.
 3. Buka `results/summary.csv`, `results/paired_bootstrap.csv`, dan gambar confusion matrix untuk melihat hasil yang tersimpan.
-4. Buka **Terminal → New Terminal**, pastikan lokasi terminal satu tingkat dengan `verify.py`, kemudian jalankan:
+4. Buka **Terminal â†’ New Terminal**, pastikan lokasi terminal satu tingkat dengan `verify.py`, kemudian jalankan:
 
    ```bash
    python verify.py
@@ -197,7 +197,7 @@ Data utama adalah [PRDECT-ID v1 dari Jocelyn Dumlao di Kaggle](https://www.kaggl
 - `validation_*.csv` merekam kandidat dan pilihan menurut validasi. `pred_*.csv` menyimpan ID, label acuan dan prediksi, tanpa teks.
 - `metrics.csv`, `summary.csv`, `per_class.csv`, dan `confusion.csv` mencakup skor per seed, ringkasan, F1 per kelas dan frekuensi mentah. Gambar matriks menampilkan persentase per baris, dengan label aktual pada sumbu vertikal.
 - `paired_bootstrap.csv` memakai 10.000 replikasi dan seed 202612. Sampel ulang berpasangan mengambil indeks ulasan yang sama untuk setiap metode dan semua seed. Selisih dihitung sebagai model kiri dikurangi kanan. Interval persentil 95% bersifat marginal. Gunakan `p_bonferroni` untuk delapan perbandingan (dua tambahan P1 vs LR bersifat eksploratif) pada taraf 0,05. Bootstrap ini bersyarat pada model yang sudah dilatih.
-- `error_groups.csv` mencakup ulasan pendek (maksimal lima kata), keberadaan salah satu dari 21 bentuk informal atau singkatan dalam `src/evaluate.py`, rating 1–2 dengan label positif atau 4–5 dengan label negatif, kelas Anger, dan kemunculan nama produk di data latih. Rating 3 tidak dianggap konflik. Kelompok dapat beririsan. `polarity_errors.csv` memisahkan salah emosi yang tetap mempertahankan polaritas dari yang melintasi polaritas.
+- `error_groups.csv` mencakup ulasan pendek (maksimal lima kata), keberadaan salah satu dari 21 bentuk informal atau singkatan dalam `src/evaluate.py`, rating 1â€“2 dengan label positif atau 4â€“5 dengan label negatif, kelas Anger, dan kemunculan nama produk di data latih. Rating 3 tidak dianggap konflik. Kelompok dapat beririsan. `polarity_errors.csv` memisahkan salah emosi yang tetap mempertahankan polaritas dari yang melintasi polaritas.
 
 ## Kontribusi anggota dan riwayat integrasi
 
@@ -236,7 +236,7 @@ Verifikasi prediksi tersimpan tidak menggantikan pelatihan ulang. Perbedaan pera
 Ketiga bagian sudah digabungkan. Panduan ini untuk perubahan selanjutnya; tidak perlu mengunggah ulang proyek yang sudah masuk ke `main`.
 
 1. Ekstrak paket proyek yang dibagi menjadi tiga folder anggota. Masing-masing anggota masuk ke akun GitHub sendiri dan membuka [repository kelompok](https://github.com/ikhsanyusuf777/PREDECT-ID-AI2026).
-2. Pilih branch kerja (buat branch baru dari `main` jika branch lama sudah dihapus), lalu klik **Add file → Upload files** pada root repository.
+2. Pilih branch kerja (buat branch baru dari `main` jika branch lama sudah dihapus), lalu klik **Add file â†’ Upload files** pada root repository.
 3. Di File Explorer, buka folder bagian anggota masing-masing. Pilih file dan subfolder di dalamnya, kemudian **drag and drop** ke area **Drag files here to add them to your repository**. Jangan menyeret ZIP atau folder pembungkus nama anggota. Pertahankan struktur `src/`, `results/`, `data/`, `notebooks/` dan folder lainnya. Pastikan `.gitignore` ikut terunggah jika ada pada bagian anggota.
 4. Periksa daftar file sebelum commit. Jika `README.md` terbaru sudah berada di `main`, jangan menimpanya dengan versi lama dari paket anggota; gunakan versi terbaru ini saat integrasi.
    Jika unggah folder gagal, buka folder tujuan di GitHub, klik **choose your files**, lalu pilih file satu per satu. Periksa lokasi file sebelum commit.
@@ -249,13 +249,13 @@ Dokumen pendukung tersedia di folder [`pengumpulan/`](pengumpulan/). Berikut sta
 
 | Berkas | Tautan / status |
 | --- | --- |
-| Paper IEEE (PDF revisi) | [Paper_PRDECT_ID_IEEE_Revisi.pdf](pengumpulan/Paper_PRDECT_ID_IEEE_Revisi.pdf) — tersedia |
-| Source LaTeX | [paper.tex](pengumpulan/paper.tex) — tersedia beserta file pendukung di folder yang sama |
-| Repositori kode publik | [PREDECT-ID-AI2026](https://github.com/ikhsanyusuf777/PREDECT-ID-AI2026) — tersedia |
-| Slide presentasi | [Presentasi_PRDECT_ID_Revisi.pptx](pengumpulan/Presentasi_PRDECT_ID_Revisi.pptx) — tersedia |
-| Hasil peer review kelompok lain (BN dan MLP untuk diabetes) | [Peer_Review_Riset_Mini_Diabetes_BN_MLP.pdf](pengumpulan/Peer_Review_Riset_Mini_Diabetes_BN_MLP.pdf) — tersedia, konfirmasi bersama kelompok penelaah |
+| Paper IEEE (PDF revisi) | [Paper_PRDECT_ID_IEEE_Revisi.pdf](pengumpulan/Paper_PRDECT_ID_IEEE_Revisi.pdf) â€” tersedia |
+| Source LaTeX | [paper.tex](pengumpulan/paper.tex) â€” tersedia beserta file pendukung di folder yang sama |
+| Repositori kode publik | [PREDECT-ID-AI2026](https://github.com/ikhsanyusuf777/PREDECT-ID-AI2026) â€” tersedia |
+| Slide presentasi | [Presentasi_PRDECT_ID_Revisi.pptx](pengumpulan/Presentasi_PRDECT_ID_Revisi.pptx) â€” tersedia |
+| Hasil peer review kelompok lain (BN dan MLP untuk diabetes) | [Peer_Review_Riset_Mini_Diabetes_BN_MLP.pdf](pengumpulan/Peer_Review_Riset_Mini_Diabetes_BN_MLP.pdf) â€” tersedia, konfirmasi bersama kelompok penelaah |
 | Laporan similarity resmi (Turnitin atau setara) | Belum tersedia; maksimal 20% di luar daftar pustaka |
-| Tanggapan terhadap peer review paper PRDECT-ID | [Tanggapan_Peer_Review_PRDECT_ID.pdf](pengumpulan/Tanggapan_Peer_Review_PRDECT_ID.pdf) — diperbarui berdasarkan review asli; persetujuan anggota dikonfirmasi oleh Alam |
+| Tanggapan terhadap peer review paper PRDECT-ID | [Tanggapan_Peer_Review_PRDECT_ID.pdf](pengumpulan/Tanggapan_Peer_Review_PRDECT_ID.pdf) â€” diperbarui berdasarkan review asli; persetujuan anggota dikonfirmasi oleh Alam |
 
 ### Kompilasi source paper
 
@@ -284,6 +284,7 @@ ChatGPT membantu pengembangan dan eksekusi kode, penelusuran sumber, penyiapan d
 
 ## Hasil Turnitin
 
-- Overall Similarity: 10%
+- Overall Similarity: 1% (Exclude Bibliography)
 - Batas maksimal: 20%
 - [Laporan Similarity](pengumpulan/Similarity_Report_PRDECT_ID.pdf)
+
