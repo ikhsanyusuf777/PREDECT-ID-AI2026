@@ -4,26 +4,26 @@ Tabel~\ref{tab:main} menyajikan hasil empat model dan satu ablasi. Setiap baris 
 
 \begin{table}[t]
 \caption{Rerata dan simpangan baku skor uji pada tiga seed}
-\label{tab:main}\centering\footnotesize
-\setlength{\tabcolsep}{4pt}
+\label{tab:main}\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}llrr@{}}\toprule
 Tugas & Model & Macro-F1 & Akurasi\\\midrule
-Emosi & NB & 0,521$\,\pm\,$0,013 & 0,580$\,\pm\,$0,009\\
- & LR & 0,546$\,\pm\,$0,005 & 0,608$\,\pm\,$0,002\\
- & P1 & 0,597$\,\pm\,$0,032 & 0,643$\,\pm\,$0,020\\
- & LEM & 0,508$\,\pm\,$0,004 & 0,564$\,\pm\,$0,010\\
- & NB uni & 0,477$\,\pm\,$0,007 & 0,543$\,\pm\,$0,020\\
+Emosi & NB & 0,5212$\pm$0,0132 & 0,5802$\pm$0,0093\\
+ & LR & 0,5465$\pm$0,0052 & 0,6084$\pm$0,0019\\
+ & P1 & 0,6164$\pm$0,0126 & 0,6485$\pm$0,0093\\
+ & LEM & 0,5258$\pm$0,0072 & 0,5722$\pm$0,0013\\
+ & NB uni & 0,4744$\pm$0,0068 & 0,5405$\pm$0,0220\\
 \midrule
-Sentimen & NB & 0,955$\,\pm\,$0,003 & 0,956$\,\pm\,$0,003\\
- & LR & 0,957$\,\pm\,$0,002 & 0,957$\,\pm\,$0,002\\
- & P1 & 0,972$\,\pm\,$0,003 & 0,972$\,\pm\,$0,003\\
- & LEM & 0,906$\,\pm\,$0,004 & 0,906$\,\pm\,$0,004\\
- & NB uni & 0,937$\,\pm\,$0,003 & 0,938$\,\pm\,$0,003\\
+Sentimen & NB & 0,9555$\pm$0,0034 & 0,9557$\pm$0,0033\\
+ & LR & 0,9577$\pm$0,0029 & 0,9578$\pm$0,0029\\
+ & P1 & 0,9725$\pm$0,0026 & 0,9726$\pm$0,0026\\
+ & LEM & 0,9078$\pm$0,0066 & 0,9080$\pm$0,0065\\
+ & NB uni & 0,9343$\pm$0,0020 & 0,9346$\pm$0,0019\\
 \bottomrule\end{tabular}
 \parbox{.95\columnwidth}{\scriptsize NB uni menggunakan unigram saja. Model NB dan LR memakai unigram dan bigram. Skor dibulatkan setelah agregasi.}
 \end{table}
 
-P1 memperoleh rerata tertinggi pada kedua tugas. Untuk emosi, skor P1 berubah dari 0,6057 pada seed 17 menjadi 0,6235 pada seed 42 dan 0,5606 pada seed 71. Skor terendah tersebut tetap melebihi nilai NB pada seed yang sama (0,5060). Simpangan baku P1 sebesar 0,0324 lebih besar daripada NB (0,0132) maupun LR (0,0052). Dengan demikian, keunggulan rerata P1 disertai variasi yang lebih besar antarproses pelatihan.
+P1 memperoleh rerata tertinggi pada kedua tugas. Untuk emosi, skor P1 berubah dari 0,6309 pada seed 17, 0,6078 pada seed 42, dan 0,6105 pada seed 71. Skor P1 melebihi NB pada setiap seed. Simpangan baku P1 sebesar 0,0126 mendekati NB (0,0132) dan lebih besar daripada LR (0,0052). Dengan demikian, keunggulan rerata P1 disertai variasi yang lebih besar antarproses pelatihan.
 
 Perbedaan antara LR dan NB pada emosi mencapai 2,53 poin persentase meskipun keduanya menggunakan fitur identik. LR dapat memberi bobot diskriminatif berbeda untuk kata dan pasangan kata yang berkorelasi. Kemampuan ini merupakan penjelasan yang mungkin untuk selisih tersebut. Rancangan ini tidak memisahkan dampak regularisasi dari perbedaan fungsi keputusan.
 \begin{table}[t]
@@ -32,34 +32,36 @@ Perbedaan antara LR dan NB pada emosi mencapai 2,53 poin persentase meskipun ked
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}llrrr@{}}\toprule
 Tugas & Kontras & $\Delta$ & IK 95\% & $p_{\mathrm{adj}}$\\\midrule
-Emosi & P1$-$NB & 7,54 & [3,58\,;\,11,50] & 0,0018\\
- & LEM$-$NB & $-$1,30 & [$-$5,29\,;\,2,61] & 1,0000\\
- & P1$-$LEM & 8,84 & [5,57\,;\,12,17] & $<0{,}001$\\
+Emosi & P1$-$NB & 9,52 & [5,65; 13,43] & 0,0008\\
+ & LEM$-$NB & 0,46 & [-3,57; 4,45] & 1,0000\\
+ & P1$-$LEM & 9,06 & [5,59; 12,48] & 0,0008\\
+ & P1$-$LR & 6,99 & [3,39; 10,73] & 0,0040\\
 \midrule
-Sentimen & P1$-$NB & 1,66 & [0,35\,;\,3,05] & 0,0942\\
- & LEM$-$NB & $-$4,98 & [$-$6,89\,;\,$-$3,14] & $<0{,}001$\\
- & P1$-$LEM & 6,65 & [5,03\,;\,8,39] & $<0{,}001$\\
+Sentimen & P1$-$NB & 1,71 & [0,41; 3,08] & 0,1096\\
+ & LEM$-$NB & -4,76 & [-6,68; -2,89] & 0,0008\\
+ & P1$-$LEM & 6,47 & [4,81; 8,24] & 0,0008\\
+ & P1$-$LR & 1,49 & [0,13; 2,86] & 0,2600\\
 \bottomrule\end{tabular}
 \parbox{.96\columnwidth}{\scriptsize Urutan kontras adalah kiri dikurangi kanan. IK menampilkan batas bawah dan atas marginal. Nilai $p$ memakai koreksi Bonferroni.}
 \end{table}
 
 \subsection{Perbedaan berpasangan}
-Tabel~\ref{tab:delta} menunjukkan bahwa selisih P1 terhadap NB pada emosi mencapai 7,54 poin persentase ($p_{\mathrm{adj}}=0{,}0018$). Untuk sentimen, kenaikan 1,66 poin memiliki nilai $p$ mentah 0,0157 dan nilai terkoreksi 0,0942. Interval marginal 95\% berada di atas nol, tetapi ambang keputusan untuk enam pengujian lebih ketat. Bukti belum cukup untuk menyimpulkan keunggulan P1 terhadap NB pada sentimen setelah koreksi.
+Tabel~\ref{tab:delta} menunjukkan bahwa selisih P1 terhadap NB pada emosi mencapai 9,52 poin persentase ($p_{\mathrm{adj}}=0{,}0008$). Untuk sentimen, kenaikan 1,71 poin memiliki nilai $p$ mentah 0,0137 dan nilai terkoreksi 0,1096. Interval marginal 95\% berada di atas nol, tetapi ambang keputusan untuk delapan pengujian lebih ketat. Bukti belum cukup untuk menyimpulkan keunggulan P1 terhadap NB pada sentimen setelah koreksi.
 
-Pada kedua tugas, P1 lebih tinggi daripada LEM dengan selisih 8,84 poin untuk emosi dan 6,65 poin untuk sentimen. Dibandingkan NB, LEM memperoleh skor emosi 1,30 poin lebih rendah tanpa perbedaan signifikan. Pada sentimen, skor LEM 4,98 poin lebih rendah dan perbedaannya signifikan. Hasil ini membatasi kesimpulan pada varian dan strategi adaptasi yang diuji. Satu konfigurasi LoRA yang sama dapat memberi tingkat kecocokan berbeda pada kedua ruang representasi.
+Pada kedua tugas, P1 lebih tinggi daripada LEM dengan selisih 9,06 poin untuk emosi dan 6,47 poin untuk sentimen. Dibandingkan NB, LEM memperoleh skor emosi 0,46 poin lebih tinggi tanpa perbedaan signifikan. Pada sentimen, skor LEM 4,76 poin lebih rendah dan perbedaannya signifikan. Hasil ini membatasi kesimpulan pada varian dan strategi adaptasi yang diuji. Satu konfigurasi LoRA yang sama dapat memberi tingkat kecocokan berbeda pada kedua ruang representasi. Kontras tambahan P1 terhadap LR signifikan untuk emosi (6,99 poin; $p_{\mathrm{adj}}=0{,}0040$), tetapi tidak untuk sentimen (1,49 poin; $p_{\mathrm{adj}}=0{,}2600$).
 \begin{table}[t]
-\caption{Rerata F1 per kelas pada tiga pengulangan}
-\label{tab:class}\centering\footnotesize
+\caption{Rerata dan SD F1 per kelas pada tiga pengulangan}
+\label{tab:class}\centering\scriptsize\setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}lrrrr@{}}\toprule
 Kelas & NB & LR & P1 & LEM\\\midrule
-Anger & 0,363 & 0,405 & 0,549 & 0,357\\
-Fear & 0,406 & 0,436 & 0,424 & 0,370\\
-Happy & 0,780 & 0,804 & 0,825 & 0,741\\
-Love & 0,524 & 0,521 & 0,613 & 0,550\\
-Sadness & 0,533 & 0,566 & 0,573 & 0,522\\
+Anger & 0,363$\pm$0,020 & 0,405$\pm$0,030 & 0,557$\pm$0,014 & 0,364$\pm$0,041\\
+Fear & 0,406$\pm$0,007 & 0,436$\pm$0,003 & 0,465$\pm$0,023 & 0,455$\pm$0,022\\
+Happy & 0,780$\pm$0,007 & 0,804$\pm$0,005 & 0,807$\pm$0,021 & 0,750$\pm$0,015\\
+Love & 0,524$\pm$0,040 & 0,521$\pm$0,005 & 0,682$\pm$0,019 & 0,587$\pm$0,033\\
+Sadness & 0,533$\pm$0,007 & 0,566$\pm$0,003 & 0,571$\pm$0,069 & 0,473$\pm$0,025\\
 \midrule
-Negative & 0,959 & 0,959 & 0,973 & 0,910\\
-Positive & 0,952 & 0,954 & 0,971 & 0,902\\
+Negative & 0,959$\pm$0,003 & 0,960$\pm$0,003 & 0,974$\pm$0,003 & 0,912$\pm$0,006\\
+Positive & 0,952$\pm$0,004 & 0,955$\pm$0,003 & 0,972$\pm$0,003 & 0,904$\pm$0,008\\
 \bottomrule\end{tabular}
 \end{table}
 
@@ -71,16 +73,16 @@ Positive & 0,952 & 0,954 & 0,971 & 0,902\\
 \end{figure*}
 
 \subsection{Pengaruh fitur dan distribusi kelas}
-Untuk NB, penambahan bigram meningkatkan \MF{} emosi dari 0,4770 menjadi 0,5212 dan sentimen dari 0,9373 menjadi 0,9555. Selisih masing-masing 4,42 dan 1,82 poin persentase. Manfaatnya tidak merata. Rerata F1 untuk \emph{Love} meningkat dari 0,415 menjadi 0,524, sedangkan F1 untuk \emph{Anger} turun dari 0,381 menjadi 0,363. Pola tersebut sejalan dengan kemungkinan bahwa frasa berurutan memberi petunjuk tambahan pada sebagian label. Karena parameter penghalusan dipilih kembali, ablasi mengukur perubahan konfigurasi terpilih secara keseluruhan. Hasil ini belum mengisolasi pengaruh satu frasa tertentu.
+Untuk NB, penambahan bigram meningkatkan \MF{} emosi dari 0,4744 menjadi 0,5212 dan sentimen dari 0,9343 menjadi 0,9555. Selisih masing-masing 4,68 dan 2,12 poin persentase. Manfaatnya tidak merata. Rerata F1 untuk \emph{Love} meningkat dari 0,411 menjadi 0,524, sedangkan F1 untuk \emph{Anger} turun dari 0,377 menjadi 0,363. Pola tersebut sejalan dengan kemungkinan bahwa frasa berurutan memberi petunjuk tambahan pada sebagian label. Karena parameter penghalusan dipilih kembali, ablasi mengukur perubahan konfigurasi terpilih secara keseluruhan. Hasil ini belum mengisolasi pengaruh satu frasa tertentu.
 
-Tabel~\ref{tab:class} memperlihatkan bahwa kenaikan P1 terhadap NB paling besar pada \emph{Anger} (0,549 berbanding 0,363). Keunggulan ini tidak berlaku seragam. Pada \emph{Fear}, LR memperoleh F1 0,436, sedikit lebih tinggi daripada P1 (0,424). Semua model mencapai F1 emosi tertinggi pada \emph{Happy}. Kelas tersebut juga paling sering muncul, sehingga akurasi keseluruhan dapat menutupi kesulitan pada label yang lebih jarang.
+Tabel~\ref{tab:class} memperlihatkan bahwa kenaikan P1 terhadap NB paling besar pada \emph{Anger} (0,557 berbanding 0,363). Keunggulan ini tidak berlaku seragam. Pada \emph{Fear}, P1 memperoleh F1 0,465 dibandingkan LR 0,436. Semua model mencapai F1 emosi tertinggi pada \emph{Happy}. Kelas tersebut juga paling sering muncul, sehingga akurasi keseluruhan dapat menutupi kesulitan pada label yang lebih jarang.
 \subsection{Kesalahan dalam polaritas yang sama}
-Gambar~\ref{fig:cm} memperlihatkan bahwa semua model sering mengubah \emph{Love} menjadi \emph{Happy} dan \emph{Fear} menjadi \emph{Sadness}. Pada P1, 156 dari 357 keputusan atas 119 ulasan \emph{Love} menjadi \emph{Happy}. Pada LEM jumlahnya 166. Penghitungan ini menjumlahkan tiga keputusan per ulasan dan tidak memperlakukan ketiganya sebagai ulasan independen.
+Gambar~\ref{fig:cm} memperlihatkan bahwa semua model sering mengubah \emph{Love} menjadi \emph{Happy} dan \emph{Fear} menjadi \emph{Sadness}. Pada P1, 104 dari 357 keputusan atas 119 ulasan \emph{Love} menjadi \emph{Happy}. Pada LEM jumlahnya 133. Penghitungan ini menjumlahkan tiga keputusan per ulasan dan tidak memperlakukan ketiganya sebagai ulasan independen.
 
-Dari 845 kesalahan emosi P1, sebanyak 778 (92,1\%) tetap berada dalam polaritas yang benar. Pada NB terdapat 842 dari 995 kesalahan seperti itu (84,6\%). Jika dibandingkan dengan NB, P1 menghasilkan 150 kesalahan lebih sedikit. Sebanyak 86 dari pengurangan itu berasal dari kesalahan lintas polaritas (153 menjadi 67), sedangkan 64 berasal dari kesalahan di dalam polaritas yang sama (842 menjadi 778). Sisa kesalahan P1 terkonsentrasi pada pemisahan emosi yang lebih halus.
-Contoh kesalahan yang bertahan pada semua seed P1 terdapat pada ulasan dengan indeks asli 329. Dalam parafrasa, pembeli memuji layanan, merekomendasikan toko, lalu berterima kasih. Anotasi menyatakan \emph{Love} dan P1 memilih \emph{Happy}. Pilihan itu mempertahankan sentimen positif. Pada indeks 849, pembeli hanya menyebut alat yang tidak berfungsi. Anotasi menyatakan \emph{Sadness} tetapi P1 memilih \emph{Fear}. Kerusakan produk disebut secara eksplisit, sedangkan perasaan pembeli tidak. Kedua kasus ini menggambarkan ambiguitas bahasa dan tidak membuktikan bahwa anotasinya keliru.
+Dari 833 kesalahan emosi P1, sebanyak 748 (89,8\%) tetap berada dalam polaritas yang benar. Pada NB terdapat 842 dari 995 kesalahan seperti itu (84,6\%). Jika dibandingkan dengan NB, P1 menghasilkan 162 kesalahan lebih sedikit. Sebanyak 68 berasal dari kesalahan lintas polaritas (153 menjadi 85), sedangkan 94 berasal dari kesalahan di dalam polaritas yang sama (842 menjadi 748). Sisa kesalahan P1 terkonsentrasi pada pemisahan emosi yang lebih halus.
+Contoh kesalahan pada dua dari tiga seed P1 terdapat pada ulasan dengan indeks asli 329. Dalam parafrasa, pembeli memuji layanan, merekomendasikan toko, lalu berterima kasih. Anotasi menyatakan \emph{Love} dan P1 memilih \emph{Happy} pada seed 42 dan 71, tetapi benar pada seed 17. Pilihan itu mempertahankan sentimen positif. Pada indeks 849, pembeli hanya menyebut alat yang tidak berfungsi. Anotasi menyatakan \emph{Sadness} tetapi P1 memilih \emph{Fear} pada seed 42 dan 71, dan benar pada seed 17. Kerusakan produk disebut secara eksplisit, sedangkan perasaan pembeli tidak. Kedua kasus ini menggambarkan ambiguitas bahasa dan tidak membuktikan bahwa anotasinya keliru.
 
-Pada klasifikasi sentimen langsung, NB mengubah 92 keputusan positif menjadi negatif dan 13 keputusan negatif menjadi positif. Pada P1, masing-masing berjumlah 31 dan 35. Jadi penurunan jumlah galat dari 105 ke 66 terutama berasal dari berkurangnya prediksi negatif pada teks positif. Sebaliknya, keluhan negatif yang dibaca sebagai positif justru bertambah. Penggunaan untuk penyaringan keluhan perlu mempertimbangkan biaya kedua arah kesalahan tersebut.
+Pada klasifikasi sentimen langsung, NB mengubah 92 keputusan positif menjadi negatif dan 13 keputusan negatif menjadi positif. Pada P1, masing-masing berjumlah 32 dan 33. Jadi penurunan jumlah galat dari 105 ke 65 terutama berasal dari berkurangnya prediksi negatif pada teks positif. Sebaliknya, keluhan negatif yang dibaca sebagai positif justru bertambah. Penggunaan untuk penyaringan keluhan perlu mempertimbangkan biaya kedua arah kesalahan tersebut.
 
 \begin{table}[t]
 \caption{Persentase kesalahan emosi menurut kelompok ulasan}
@@ -88,11 +90,12 @@ Pada klasifikasi sentimen langsung, NB mengubah 92 keputusan positif menjadi neg
 \setlength{\tabcolsep}{4.0pt}
 \begin{tabular}{@{}lrrrrr@{}}\toprule
 Kelompok & $n$ & NB & LR & P1 & LEM\\\midrule
-Pendek & 153 & 33,1 & 30,7 & 26,8 & 40,1\\
-Informal & 353 & 49,5 & 46,3 & 42,5 & 51,5\\
-Anger & 100 & 70,3 & 68,3 & 42,3 & 65,3\\
-Konflik rating & 4 & 50,0 & 75,0 & 41,7 & 66,7\\
-Produk dikenal & 707 & 41,3 & 38,6 & 35,7 & 43,4\\
+Pendek & 153 & 33,1 & 30,7 & 24,6 & 40,7\\
+Informal & 353 & 49,5 & 46,3 & 41,4 & 48,3\\
+Anger & 100 & 70,3 & 68,3 & 44,0 & 70,3\\
+Konflik rating & 4 & 50,0 & 75,0 & 50,0 & 58,3\\
+Produk dikenal & 707 & 41,3 & 38,6 & 35,3 & 43,0\\
+Produk baru & 83 & 47,4 & 43,8 & 34,1 & 40,6\\
 \bottomrule\end{tabular}
 \parbox{.96\columnwidth}{\scriptsize $n$ menyatakan jumlah ulasan per pengulangan atau rata-ratanya untuk produk yang muncul dalam data latih. Persentase memakai seluruh keputusan untuk kelompok terkait. Satu ulasan dapat masuk beberapa kelompok.}
 \end{table}
@@ -100,16 +103,16 @@ Produk dikenal & 707 & 41,3 & 38,6 & 35,7 & 43,4\\
 \subsection{Profil ulasan yang sulit}
 Ulasan pendek didefinisikan memiliki paling banyak lima kata yang dipisahkan spasi. Penanda informal diidentifikasi melalui daftar tetap 21 bentuk seperti \emph{gak}, \emph{bgt}, \emph{yg}, dan \emph{tdk}. Daftar ini hanya menangkap sebagian ragam bahasa informal. Konflik rating mencakup label positif dengan satu atau dua bintang atau label negatif dengan empat atau lima bintang. Rating tiga tidak dikategorikan sebagai konflik. Kelompok minoritas yang diperiksa ialah \emph{Anger}, kelas emosi dengan sampel paling sedikit.
 
-Tabel~\ref{tab:groups} menunjukkan bahwa ulasan pendek memiliki persentase kesalahan lebih rendah daripada ulasan lain pada keempat model. Untuk P1, angkanya 26,8\% dibandingkan 37,8\%. Sebaliknya, pada ulasan dengan penanda informal, P1 salah pada 42,5\% keputusan, dibandingkan 30,1\% tanpa penanda. Arah perbedaan itu juga muncul pada tiga metode lain. Panjang, pilihan kata, dan komposisi label dapat saling berkaitan sehingga pola tersebut belum menunjukkan hubungan sebab akibat.
+Tabel~\ref{tab:groups} menunjukkan bahwa ulasan pendek memiliki persentase kesalahan lebih rendah daripada ulasan lain pada keempat model. Untuk P1, angkanya 24,6\% dibandingkan 37,7\%. Sebaliknya, pada ulasan dengan penanda informal, P1 salah pada 41,4\% keputusan, dibandingkan 30,1\% tanpa penanda. Arah perbedaan itu juga muncul pada tiga metode lain. Panjang, pilihan kata, dan komposisi label dapat saling berkaitan sehingga pola tersebut belum menunjukkan hubungan sebab akibat.
 
-NB salah mengenali 70,3\% keputusan untuk \emph{Anger}, dibandingkan 42,3\% pada P1. Kelompok konflik rating hanya berisi empat ulasan uji. Satu ulasan dapat mengubah persentase per seed sebesar 25 poin. Karena itu, selisih besar pada baris konflik tidak cukup untuk menetapkan kelompok tersebut sebagai yang tersulit.
+NB salah mengenali 70,3\% keputusan untuk \emph{Anger}, dibandingkan 44,0\% pada P1. Kelompok konflik rating hanya berisi empat ulasan uji. Satu ulasan dapat mengubah persentase per seed sebesar 25 poin. Karena itu, selisih besar pada baris konflik tidak cukup untuk menetapkan kelompok tersebut sebagai yang tersulit. Pada produk belum dikenal, P1 memiliki galat 34,1\% (85/249), dibandingkan 35,3\% pada produk dikenal. Subkelompok ini bersifat deskriptif; keanggotaannya dapat berbeda antar seed.
 \subsection{Keterbatasan dan implikasi etis}
 Pemisahan dilakukan menurut ulasan. Nama produk yang sama dapat ditemukan di bagian latih dan uji. Kinerja yang terukur relevan untuk ulasan baru dalam lingkungan produk serupa. Evaluasi pada produk baru memerlukan pembagian berbasis kelompok produk seperti yang dibahas dalam~\cite{lingga}. Deduplikasi tidak menjamin semua parafrasa terpisah. Pengeluaran label yang bertentangan juga dapat mengurangi proporsi contoh ambigu.
 
-Dari 5.261 teks, 82 pada P1 dan 95 pada LEM melebihi batas 96 token. Pemotongan dapat menghilangkan penjelasan di akhir ulasan. Tiga teks P1 dan satu teks LEM tepat sepanjang batas itu sehingga tidak terpotong. Penelitian ini tidak menguji panjang maksimum alternatif maupun pelatihan ulang seluruh blok. Perbedaan skor antarmodel tidak dapat dikaitkan secara tunggal dengan kosakata atau data prapelatihan.
+Dari 5.261 teks, 82 pada P1 dan 95 pada LEM melebihi batas 96 token. Pemotongan dapat menghilangkan penjelasan di akhir ulasan. Tiga teks P1 dan satu teks LEM tepat sepanjang batas itu sehingga tidak terpotong. Pada batas 128 token, jumlah teks terpotong turun menjadi 27 dan 33. Namun macro-F1 uji P1 emosi/sentimen menjadi 0,6025/0,9700 dan LEM menjadi 0,5325/0,8996. Konfigurasi 96 token dipertahankan sebagai acuan awal, bukan dipilih berdasarkan skor uji. Pada GPU dengan 96 token, batas 6 epoch menghasilkan P1 0,6111/0,9717 dan LEM 0,5139/0,9078; batas 12 epoch memberi hasil pada Tabel~\ref{tab:main}. Pelatihan seluruh blok, scheduler, pembobotan kelas, dan batas 256 token belum diuji. Perbedaan skor antarmodel tidak dapat dikaitkan secara tunggal dengan kosakata atau data prapelatihan.
 Pengambilan sampel ulang menganggap ulasan sebagai unit yang dapat dipertukarkan. Korelasi antarteks tentang produk yang sama dapat mempersempit interval yang dihitung. Ketiga pengulangan memakai set uji sama sehingga tidak menangkap perubahan distribusi waktu atau platform. Dua tugas pun menggunakan anotasi yang terkait erat. Keberhasilan pada sentimen tidak menjadi konfirmasi independen atas kinerja emosi.
 
 Prediksi layak diperlakukan sebagai petunjuk awal untuk meninjau umpan balik. Menganggap setiap prediksi sebagai keadaan psikologis pembeli dapat menghasilkan prioritas layanan yang keliru. Implementasi perlu membatasi akses ke teks, menghindari publikasi identitas dalam ulasan, serta menyediakan peninjauan manusia untuk kasus ambigu.
 
 \section{Conclusion}
-Pada PRDECT-ID, P1 menghasilkan \MF{} tertinggi untuk emosi (0,5966) dan sentimen (0,9721). P1 mengungguli LEM secara signifikan pada kedua tugas. Terhadap NB, keunggulan 7,54 poin pada emosi didukung uji berpasangan, sedangkan selisih 1,66 poin pada sentimen belum signifikan setelah koreksi. LEM berada di bawah NB pada sentimen. Kesalahan emosi P1 terutama terjadi di dalam satu polaritas. Ulasan dengan penanda informal lebih sering salah diklasifikasikan oleh keempat model daripada ulasan tanpa penanda tersebut. Sebaliknya, ulasan pendek memiliki tingkat kesalahan lebih rendah. Penelitian lanjutan perlu membandingkan produk yang sepenuhnya terpisah, menguji adaptasi lebih banyak lapisan, dan meminta anotator menelaah ulang pasangan \emph{Love}--\emph{Happy} serta \emph{Fear}--\emph{Sadness}.
+Pada PRDECT-ID, P1 menghasilkan \MF{} tertinggi untuk emosi (0,6164) dan sentimen (0,9725). P1 mengungguli LEM secara signifikan pada kedua tugas. Terhadap NB, keunggulan 9,52 poin pada emosi didukung uji berpasangan, sedangkan selisih 1,71 poin pada sentimen belum signifikan setelah koreksi. P1 juga unggul signifikan atas LR pada emosi, tetapi tidak pada sentimen setelah koreksi. LEM berada di bawah NB pada sentimen. Kesalahan emosi P1 terutama terjadi di dalam satu polaritas. Ulasan dengan penanda informal lebih sering salah diklasifikasikan oleh keempat model daripada ulasan tanpa penanda tersebut. Sebaliknya, ulasan pendek memiliki tingkat kesalahan lebih rendah. Penelitian lanjutan perlu membandingkan produk yang sepenuhnya terpisah, menguji adaptasi lebih banyak lapisan, dan meminta anotator menelaah ulang pasangan \emph{Love}--\emph{Happy} serta \emph{Fear}--\emph{Sadness}.

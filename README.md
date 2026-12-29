@@ -62,12 +62,22 @@ Macro-F1 pada 790 ulasan uji yang sama, dalam rerata ± simpangan baku tiga peng
 | Model | Emosi | Sentimen |
 | --- | ---: | ---: |
 | Naive Bayes + TF-IDF | 0,5212 ± 0,0132 | 0,9555 ± 0,0034 |
-| Regresi logistik + TF-IDF | 0,5465 ± 0,0052 | 0,9568 ± 0,0022 |
-| IndoBERT P1 | **0,5966 ± 0,0324** | **0,9721 ± 0,0025** |
-| IndoBERT LEM | 0,5082 ± 0,0045 | 0,9056 ± 0,0037 |
-| Ablasi NB unigram | 0,4770 ± 0,0067 | 0,9373 ± 0,0026 |
+| Regresi logistik + TF-IDF | 0,5465 ± 0,0052 | 0,9577 ± 0,0029 |
+| IndoBERT P1 | **0,6164 ± 0,0126** | **0,9725 ± 0,0026** |
+| IndoBERT LEM | 0,5258 ± 0,0072 | 0,9078 ± 0,0066 |
+| Ablasi NB unigram | 0,4744 ± 0,0068 | 0,9343 ± 0,0020 |
 
-Selisih P1 terhadap Naive Bayes mencapai 7,54 poin persentase pada emosi dan 1,66 poin pada sentimen. Dengan koreksi Bonferroni untuk enam perbandingan, selisih emosi signifikan (p = 0,0018). Selisih sentimen belum signifikan (p = 0,0942). Selisih dihitung sebelum pembulatan. Sebanyak 778 dari 845 kesalahan emosi P1 masih mempertahankan polaritas. Jalankan `python audit_paper.py` untuk menelusuri angka dalam tabel dan analisis kesalahan dari CSV.
+Konfigurasi revisi utama: 96 token, maksimal 12 epoch, delapan kandidat per grid dan tiga seed (17, 42, 71). P1 mengungguli NB pada emosi sebesar 9,52 poin (p terkoreksi 0,0008) dan LR sebesar 6,99 poin (p 0,0040); pada sentimen selisih 1,71 dan 1,49 poin tidak signifikan setelah koreksi atas delapan kontras (p 0,1096 dan 0,2600). Sebanyak 748 dari 833 kesalahan emosi P1 mempertahankan polaritas. Uji P1 vs LR bersifat eksploratif pascareview. Jalankan `python audit_paper.py` untuk audit angka.
+
+### Analisis sensitivitas pascareview
+
+| Konfigurasi GPU | P1 emosi | P1 sentimen | LEM emosi | LEM sentimen |
+| --- | ---: | ---: | ---: | ---: |
+| 96 token, 6 epoch | 0,6111 | 0,9717 | 0,5139 | 0,9078 |
+| 96 token, 12 epoch | 0,6164 | 0,9725 | 0,5258 | 0,9078 |
+| 128 token, 12 epoch | 0,6025 | 0,9700 | 0,5325 | 0,8996 |
+
+Angka sensitivitas berasal dari log terminal pelatihan lokal 29 Desember 2026; CSV utama hanya konfigurasi 96 token/12 epoch. Arsip terpisah 6 epoch dan 128 token disimpan di komputer peneliti. Pada 128 token, teks terpotong turun dari 82 ke 27 (P1) dan 95 ke 33 (LEM). Batas 96 dipertahankan sebagai acuan awal. Full fine-tuning, class weighting, 256 token dan product-grouped split belum diuji.
 
 ### Visualisasi hasil
 
@@ -158,21 +168,17 @@ Di PowerShell, `$env:PRDECT_RESUME="1"` sebelum ekstraksi mengaktifkan penyimpan
 
 ### Menyamakan jumlah thread dengan eksperimen yang dilaporkan
 
-Perintah `run.py all` menggunakan enam thread saat mengekstrak fitur di CPU secara bawaan. Pada eksperimen dalam paper, tahap ini memakai enam thread untuk P1 dan satu untuk LEM. Jika ingin menyamakan pengaturan pada Windows, gunakan rangkaian berikut sebagai pengganti `run.py all` setelah instalasi. Seluruh tahap pelatihan berikutnya tetap menggunakan satu thread di CPU.
+Eksperimen revisi menggunakan Windows 11, RTX 5050 Laptop GPU (CUDA), PyTorch 2.8.0+cu128, Python 3.12.16 dan enam thread untuk kedua encoder. Lihat `results/environment.json`. Untuk menjalankan ulang pada Windows dengan CUDA aktif:
 
 ```powershell
-$python = ".\.venv\Scripts\python.exe"
-& $python run.py classical
 $env:PRDECT_THREADS = "6"
-& $python -m src.features P1
-$env:PRDECT_THREADS = "1"
-& $python -m src.features LEM
-& $python run.py token_audit
-& $python run.py finetune
-& $python run.py evaluate
-& $python verify.py
-Remove-Item Env:PRDECT_THREADS
+$env:PRDECT_RESUME = "1"
+.\.venv\Scripts\python.exe run.py all
+.\.venv\Scripts\python.exe audit_paper.py
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
+
+Simpan hasil utama sebelum melakukan perubahan konfigurasi. Notebook Colab menggunakan kode yang sama, tetapi belum menjalani clean run setelah revisi.
 
 ## Sumber data dan pengamanan terhadap kebocoran
 
@@ -190,12 +196,12 @@ Data utama adalah [PRDECT-ID v1 dari Jocelyn Dumlao di Kaggle](https://www.kaggl
 
 - `validation_*.csv` merekam kandidat dan pilihan menurut validasi. `pred_*.csv` menyimpan ID, label acuan dan prediksi, tanpa teks.
 - `metrics.csv`, `summary.csv`, `per_class.csv`, dan `confusion.csv` mencakup skor per seed, ringkasan, F1 per kelas dan frekuensi mentah. Gambar matriks menampilkan persentase per baris, dengan label aktual pada sumbu vertikal.
-- `paired_bootstrap.csv` memakai 10.000 replikasi dan seed 202612. Sampel ulang berpasangan mengambil indeks ulasan yang sama untuk setiap metode dan semua seed. Selisih dihitung sebagai model kiri dikurangi kanan. Interval persentil 95% bersifat marginal. Gunakan `p_bonferroni` untuk enam perbandingan utama pada taraf 0,05. Bootstrap ini bersyarat pada model yang sudah dilatih.
+- `paired_bootstrap.csv` memakai 10.000 replikasi dan seed 202612. Sampel ulang berpasangan mengambil indeks ulasan yang sama untuk setiap metode dan semua seed. Selisih dihitung sebagai model kiri dikurangi kanan. Interval persentil 95% bersifat marginal. Gunakan `p_bonferroni` untuk delapan perbandingan (dua tambahan P1 vs LR bersifat eksploratif) pada taraf 0,05. Bootstrap ini bersyarat pada model yang sudah dilatih.
 - `error_groups.csv` mencakup ulasan pendek (maksimal lima kata), keberadaan salah satu dari 21 bentuk informal atau singkatan dalam `src/evaluate.py`, rating 1–2 dengan label positif atau 4–5 dengan label negatif, kelas Anger, dan kemunculan nama produk di data latih. Rating 3 tidak dianggap konflik. Kelompok dapat beririsan. `polarity_errors.csv` memisahkan salah emosi yang tetap mempertahankan polaritas dari yang melintasi polaritas.
 
 ## Kontribusi anggota dan riwayat integrasi
 
-Berdasarkan riwayat commit dan pull request, kontribusi integrasi berkas berikut telah tercatat. Riwayat ini menunjukkan pengunggahan dan integrasi, bukan bukti bahwa anggota menulis seluruh kode atau melakukan seluruh eksperimen secara mandiri. CRediT pada paper harus sesuai pekerjaan aktual yang dikonfirmasi oleh kelompok.
+Berdasarkan riwayat commit dan pull request, kontribusi integrasi berkas berikut telah tercatat. Riwayat ini menunjukkan pengunggahan dan integrasi, bukan bukti bahwa anggota menulis seluruh kode atau melakukan seluruh eksperimen secara mandiri. CRediT pada paper telah diperbarui berdasarkan pembagian kontribusi yang dikonfirmasi oleh Alam atas nama kelompok pada 29 Desember 2026.
 
 | Anggota | Akun GitHub | Kontribusi integrasi tercatat | Pull request |
 | --- | --- | --- | --- |
@@ -214,18 +220,16 @@ Ketiga pull request digabungkan pada 25 Desember 2026 (UTC). Lihat [riwayat comm
 
 ## Status verifikasi reproduktibilitas
 
-Pemeriksaan 29 Desember 2026 dilakukan pada salinan lokal paket proyek. Hash Git blob kode Python, notebook, dependensi dan berkas hasil yang diperiksa cocok dengan versi di `main`. CSV hasil penelitian tidak diubah.
+Pemeriksaan 29 Desember 2026 pada laptop peneliti (Windows, CUDA) meliputi pelatihan ulang, evaluasi dan audit.
 
 | Pemeriksaan | Hasil |
 | --- | --- |
-| `python verify.py` | Lulus: 23.700 prediksi, 30 kombinasi tugas/model/seed, 10 ringkasan dan 6 selisih cocok |
-| `python audit_paper.py` | Berjalan hingga selesai, menampilkan audit angka dari arsip |
-| Kompilasi sintaks Python dan `python run.py --help` | Lulus |
-| Uji sintetis duplikasi teks dan batch F1/bootstrap | Lulus 2/2 |
-| `python run.py all` | Terhenti pada tahap unduhan Kaggle akibat kegagalan DNS lingkungan pengujian |
-| Suite unittest lengkap dan pelatihan ulang | Belum diverifikasi; memerlukan dataset, dependensi dan akses unduhan model |
+| Pelatihan 6 dan 12 epoch; sensitivitas 128 token | Berhasil menurut log terminal lokal |
+| `python verify.py` dan `python audit_paper.py` | Lulus: 23.700 prediksi, 30 run, 10 ringkasan, 8 kontras |
+| `python -m unittest discover -s tests -v` | Lulus 8/8 menurut log terminal lokal |
+| Clean run notebook Colab | Belum dilakukan setelah revisi |
 
-Lingkungan pemeriksaan menggunakan Python 3.13.5 dan PyTorch CPU 2.10.0, tanpa Transformers dan GPU CUDA. Untuk reproduksi penuh gunakan Python 3.12 beserta dependensi sesuai `requirements.txt` atau notebook Colab dengan internet dan GPU jika tersedia. Verifikasi prediksi tersimpan bukan bukti pelatihan ulang berhasil.
+Verifikasi prediksi tersimpan tidak menggantikan pelatihan ulang. Perbedaan perangkat dan pustaka dapat memengaruhi hasil.
 
 ## Panduan upload kontribusi ke GitHub (drag and drop)
 
@@ -241,7 +245,7 @@ Ketiga bagian sudah digabungkan. Panduan ini untuk perubahan selanjutnya; tidak 
 
 ## Berkas pengumpulan final
 
-Dokumen pendukung tersedia di folder [`pengumpulan/`](pengumpulan/). Berikut status berdasarkan pemeriksaan branch `main` pada 29 Desember 2026. Berkas yang belum tersedia tidak dinyatakan selesai.
+Dokumen pendukung tersedia di folder [`pengumpulan/`](pengumpulan/). Berikut status berdasarkan paket revisi lokal pada 29 Desember 2026 (belum diunggah ke GitHub). Berkas yang belum tersedia tidak dinyatakan selesai.
 
 | Berkas | Tautan / status |
 | --- | --- |
@@ -251,26 +255,29 @@ Dokumen pendukung tersedia di folder [`pengumpulan/`](pengumpulan/). Berikut sta
 | Slide presentasi | [Presentasi_PRDECT_ID_Revisi.pptx](pengumpulan/Presentasi_PRDECT_ID_Revisi.pptx) — tersedia |
 | Hasil peer review kelompok lain (BN dan MLP untuk diabetes) | [Peer_Review_Riset_Mini_Diabetes_BN_MLP.pdf](pengumpulan/Peer_Review_Riset_Mini_Diabetes_BN_MLP.pdf) — tersedia, konfirmasi bersama kelompok penelaah |
 | Laporan similarity resmi (Turnitin atau setara) | Belum tersedia; maksimal 20% di luar daftar pustaka |
-| Tanggapan terhadap peer review paper PRDECT-ID | Belum tersedia di repositori; siapkan berdasarkan masukan asli reviewer, maksimal satu halaman |
+| Tanggapan terhadap peer review paper PRDECT-ID | [Tanggapan_Peer_Review_PRDECT_ID.pdf](pengumpulan/Tanggapan_Peer_Review_PRDECT_ID.pdf) — diperbarui berdasarkan review asli; persetujuan anggota dikonfirmasi oleh Alam |
 
 ### Kompilasi source paper
 
-Unduh ZIP repositori, ekstrak, lalu gunakan isi folder `pengumpulan/` untuk proyek LaTeX/Overleaf. Jadikan `paper.tex` sebagai dokumen utama, bersama `abstract.tex`, `identitas.tex`, `results.tex`, `references.tex`, `IEEEtran.cls`, dan `cm_Emotion.pdf`. Source sudah tersedia di GitHub; kompilasi ulang dari salinan unggahan terbaru belum diuji. Pastikan PDF yang dikumpulkan sesuai source final.
+Unduh ZIP repositori, ekstrak, lalu gunakan isi folder `pengumpulan/` untuk proyek LaTeX/Overleaf. Jadikan `paper.tex` sebagai dokumen utama, bersama `abstract.tex`, `identitas.tex`, `results.tex`, `references.tex`, `IEEEtran.cls`, dan `cm_Emotion.pdf`. Source revisi telah dikompilasi; unggah versi terbaru bersama PDF setelah pemeriksaan. Pastikan PDF yang dikumpulkan sesuai source final.
 
 ### Checklist sebelum pengumpulan kepada dosen
 
 - [x] Kode, hasil eksperimen dan notebook tersedia pada repositori publik.
 - [x] Kontribusi ketiga branch telah digabungkan ke `main`.
 - [x] Paper PDF, source LaTeX, slide dan hasil peer review kelompok lain tersedia.
-- [x] Audit prediksi tersimpan berhasil pada salinan lokal dengan file penelitian yang cocok dengan GitHub.
+- [x] Audit prediksi tersimpan berhasil pada salinan revisi lokal.
 - [ ] Sesuaikan nama PDF pengumpulan menjadi `AI2026_Kelompok<No>_<JudulSingkat>.pdf` menggunakan nomor kelompok yang benar.
-- [ ] Konfirmasi identitas penulis dan CRediT berdasarkan kontribusi nyata setiap anggota.
-- [ ] Verifikasi pelatihan ulang dari awal sampai akhir dan pengujian lengkap.
+- [x] Konfirmasi pembagian CRediT berdasarkan kontribusi nyata setiap anggota (dilaporkan oleh Alam).
+- [ ] Periksa kembali identitas dan alamat email penulis.
+- [x] Pelatihan ulang dan pengujian lengkap di laptop peneliti (8/8).
+- [ ] Clean run notebook Colab dan unggah revisi ke GitHub.
 - [ ] Siapkan laporan similarity resmi dengan hasil maksimal 20% di luar daftar pustaka.
-- [ ] Lengkapi tanggapan atas komentar peer reviewer asli, maksimal satu halaman.
+- [x] Susun tanggapan atas komentar peer reviewer asli, satu halaman.
+- [x] Konfirmasi tanggapan bersama anggota (dilaporkan oleh Alam).
 
 Hasil peer review yang dibuat kelompok ini terhadap kelompok lain berbeda dari tanggapan atas review yang diterima kelompok ini. Jangan menggunakan draf internal sebagai pengganti masukan reviewer asli. Berkas final diserahkan melalui kanal pengumpulan yang ditentukan dosen; unggahan di GitHub tidak menggantikan proses tersebut. Lihat [ketentuan tugas](docs/Ketentuan_Tugas.md) untuk detail.
 
 ## Pengungkapan AI
 
-ChatGPT membantu pengembangan dan eksekusi kode, penelusuran sumber, penyiapan draf dan penyuntingan. Baca ulang setiap sumber yang dikutip, periksa interpretasi dengan keluaran eksperimen, dan laporkan kontribusi anggota sesuai pekerjaan aktual. Angka yang tersimpan berasal dari paket penelitian yang diberikan; audit luring bukan pengganti pelatihan ulang.
+ChatGPT membantu pengembangan dan eksekusi kode, penelusuran sumber, penyiapan draf dan penyuntingan. Baca ulang setiap sumber yang dikutip, periksa interpretasi dengan keluaran eksperimen, dan laporkan kontribusi anggota sesuai pekerjaan aktual. Angka utama berasal dari CSV hasil pelatihan ulang lokal yang diberikan penulis; audit luring bukan pengganti pelatihan ulang.
