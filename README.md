@@ -4,6 +4,8 @@
 S1 Teknik Informatika, Universitas Muhammadiyah Surakarta | 2026  
 Rumpun E: Deep Learning for NLP
 
+[Notebook Google Colab](notebooks/PRDECT_ID_Colab.ipynb) · [Hasil eksperimen](results/summary.csv) · [Paper IEEE](pengumpulan/Paper_PRDECT_ID_IEEE_Revisi.pdf) · [Berkas pengumpulan](pengumpulan/) · [Ketentuan dosen](docs/Ketentuan_Tugas.md)
+
 ## Anggota kelompok
 
 | No. | Nama | NIM |
@@ -42,6 +44,7 @@ PREDECT-ID-AI2026/
 ├── results/       # Prediksi, metrik, tabel dan visualisasi
 ├── docs/          # Dokumentasi penelitian dan referensi
 ├── tests/         # Pengujian kode
+├── pengumpulan/   # Paper IEEE, source LaTeX, slide dan hasil peer review
 ├── run.py         # Menjalankan eksperimen
 ├── verify.py      # Verifikasi hasil tersimpan
 ├── audit_paper.py # Audit angka dalam paper
@@ -50,7 +53,7 @@ PREDECT-ID-AI2026/
 └── README.md
 ```
 
-Struktur tersebut berlaku setelah seluruh kontribusi digabungkan ke `main`.
+Seluruh bagian data, model, evaluasi, dan dokumentasi telah digabungkan ke `main` melalui pull request.
 
 ## Ringkasan hasil uji
 
@@ -76,20 +79,38 @@ Confusion matrix sentimen:
 
 ![Confusion matrix sentimen](results/cm_Sentiment.png)
 
-Visualisasi tersebut tersedia setelah file evaluasi masuk ke branch `main`.
+Kedua visualisasi tersedia di branch `main`.
 
-## Mulai dari sini
+## Panduan menjalankan program (drag and drop)
 
-1. Setelah semua branch digabungkan ke `main`, clone repositori berikut dan buka foldernya di VS Code. Terminal harus berada satu tingkat dengan `run.py`.
+### A. Google Colab — cara paling mudah
+
+Tidak perlu clone repository atau memasang library secara manual jika seluruh sel persiapan notebook berhasil dijalankan.
+
+1. Buka [repository GitHub](https://github.com/ikhsanyusuf777/PREDECT-ID-AI2026) pada branch `main` setelah semua kontribusi digabungkan.
+2. Buka folder `notebooks`, pilih file `PRDECT_ID_Colab.ipynb`, lalu klik ikon **Download raw file**. Jika sudah memiliki file notebook dari paket proyek, gunakan file tersebut.
+3. Buka [Google Colab](https://colab.research.google.com/), pilih **File → Upload notebook** atau tab **Upload** pada dialog pembuka.
+4. Buka File Explorer, lalu **drag and drop** file `PRDECT_ID_Colab.ipynb` ke area upload notebook. Jika area tersebut tidak tersedia, klik **Choose File** dan pilih notebook yang sama. Jangan unggah ZIP proyek sebagai notebook.
+5. Setelah notebook terbuka, pilih **Runtime → Change runtime type → T4 GPU** jika tersedia, lalu simpan pengaturan.
+6. Klik **Runtime → Run all** untuk menjalankan seluruh sel secara berurutan dari awal sampai akhir. Notebook menyiapkan modul, memasang dependensi, mengambil data Kaggle, menjalankan eksperimen, serta mengemas hasil. Koneksi internet diperlukan.
+7. Setelah selesai, periksa tabel dan grafik pada keluaran notebook. Unduh arsip hasil yang dibuat notebook melalui panel **Files** agar hasil tidak hilang ketika runtime berakhir.
+
+> Pelatihan ulang memerlukan waktu dan sumber daya komputasi. GPU gratis bergantung pada ketersediaan Colab; hasil dapat sedikit berbeda menurut lingkungan eksekusi.
+
+### B. Melihat hasil tanpa pelatihan ulang (VS Code)
+
+1. Pada branch `main` GitHub, klik **Code → Download ZIP**, lalu ekstrak ZIP melalui File Explorer.
+2. Buka VS Code. Drag and drop folder proyek hasil ekstraksi yang berisi `run.py` dan `verify.py` ke jendela VS Code untuk membuka folder tersebut. Alternatifnya pilih **File → Open Folder**.
+3. Buka `results/summary.csv`, `results/paired_bootstrap.csv`, dan gambar confusion matrix untuk melihat hasil yang tersimpan.
+4. Buka **Terminal → New Terminal**, pastikan lokasi terminal satu tingkat dengan `verify.py`, kemudian jalankan:
 
    ```bash
-   git clone https://github.com/ikhsanyusuf777/PREDECT-ID-AI2026.git
-   cd PREDECT-ID-AI2026
+   python verify.py
+   python audit_paper.py
    ```
-2. Untuk melihat hasil yang sudah dihitung, buka `results/summary.csv` dan `results/paired_bootstrap.csv`. Jalankan `python verify.py` untuk menghitung ulang metrik langsung dari prediksi secara luring. Langkah ini hanya membutuhkan Python, tanpa instalasi paket atau pelatihan ulang.
-3. Untuk melatih ulang di Google Colab, unggah `notebooks/PRDECT_ID_Colab.ipynb` ke [Colab](https://colab.research.google.com/) dan pilih **Run all** dalam sesi baru. Sel kode menuliskan modul, mengambil data Kaggle, memeriksa versi, melatih model dan mengemas keluaran. Internet diperlukan. GPU bisa dipilih melalui menu Runtime. Gunakan notebook ini juga untuk Kaggle dengan internet aktif.
-4. Untuk menjalankan ulang di komputer sendiri, ikuti perintah di bawah. Simpan salinan hasil lama jika ingin membandingkannya. Proses menulis ulang folder `results`.
-5. Periksa checklist dosen dan dokumen pengumpulan terpisah. Tautan publik, laporan similarity resmi, dan komentar asli penelaah perlu dilengkapi oleh kelompok.
+
+   Audit ini menghitung ulang metrik dari prediksi yang tersimpan tanpa instalasi paket tambahan atau pelatihan ulang.
+5. Jika ingin melatih ulang melalui VS Code, ikuti panduan instalasi berikut. Simpan salinan hasil lama karena proses dapat menulis ulang folder `results`.
 
 ## Instalasi pada Windows PowerShell dengan uv
 
@@ -172,30 +193,83 @@ Data utama adalah [PRDECT-ID v1 dari Jocelyn Dumlao di Kaggle](https://www.kaggl
 - `paired_bootstrap.csv` memakai 10.000 replikasi dan seed 202612. Sampel ulang berpasangan mengambil indeks ulasan yang sama untuk setiap metode dan semua seed. Selisih dihitung sebagai model kiri dikurangi kanan. Interval persentil 95% bersifat marginal. Gunakan `p_bonferroni` untuk enam perbandingan utama pada taraf 0,05. Bootstrap ini bersyarat pada model yang sudah dilatih.
 - `error_groups.csv` mencakup ulasan pendek (maksimal lima kata), keberadaan salah satu dari 21 bentuk informal atau singkatan dalam `src/evaluate.py`, rating 1–2 dengan label positif atau 4–5 dengan label negatif, kelas Anger, dan kemunculan nama produk di data latih. Rating 3 tidak dianggap konflik. Kelompok dapat beririsan. `polarity_errors.csv` memisahkan salah emosi yang tetap mempertahankan polaritas dari yang melintasi polaritas.
 
-## Kontribusi anggota (rencana kerja)
+## Kontribusi anggota dan riwayat integrasi
 
-Pembagian berikut merupakan penugasan, bukan klaim bahwa anggota telah menyelesaikannya. Setiap anggota memeriksa, menguji, dan mencatat perubahan yang benar-benar dilakukan dengan akun GitHub masing-masing. Sesuaikan CRediT di paper dengan kontribusi aktual.
+Berdasarkan riwayat commit dan pull request, kontribusi integrasi berkas berikut telah tercatat. Riwayat ini menunjukkan pengunggahan dan integrasi, bukan bukti bahwa anggota menulis seluruh kode atau melakukan seluruh eksperimen secara mandiri. CRediT pada paper harus sesuai pekerjaan aktual yang dikonfirmasi oleh kelompok.
 
-| Anggota | Fokus | Modul |
+| Anggota | Akun GitHub | Kontribusi integrasi tercatat | Pull request |
+| --- | --- | --- | --- |
+| Alam Firmansyah (L200240212) | AlamFirmansyah-cyber | Konfigurasi dataset, hasil baseline, modul pengolahan data dan baseline, dependensi, README, serta penggabungan pull request | [#3](https://github.com/ikhsanyusuf777/PREDECT-ID-AI2026/pull/3) |
+| Ikhsan Yusuf Hidayat (L200240175) | ikhsanyusuf777 | Modul IndoBERT P1/LEM, ekstraksi fitur, fine-tuning, audit token, prediksi model, dan skrip integrasi | [#2](https://github.com/ikhsanyusuf777/PREDECT-ID-AI2026/pull/2) |
+| Yoga Putra Aditama (L200240184) | l200240184-cyber | Modul evaluasi, visualisasi, hasil evaluasi, notebook Colab, pengujian, dan dokumentasi | [#4](https://github.com/ikhsanyusuf777/PREDECT-ID-AI2026/pull/4) |
+
+| Branch | Penanggung jawab | Status integrasi |
 | --- | --- | --- |
-| Alam Firmansyah (L200240212) | Data, preprocessing, EDA, baseline NB/LR | `src/data.py`, `src/baseline.py`, `data/` |
-| Ikhsan Yusuf Hidayat (L200240175) | IndoBERT P1/LEM, tokenisasi, fine-tuning dan integrasi | `src/features.py`, `src/finetune.py`, `src/token_audit.py`, `run.py` |
-| Yoga Putra Aditama (L200240184) | Evaluasi, visualisasi, verifikasi, pengujian dan dokumentasi | `src/evaluate.py`, `src/plots.py`, `verify.py`, `audit_paper.py`, `tests/`, `notebooks/` |
+| `data-baseline` | Alam Firmansyah | Merged |
+| `model-indobert` | Ikhsan Yusuf Hidayat | Merged |
+| `evaluasi-dokumentasi` | Yoga Putra Aditama | Merged |
+| `main` | Integrasi bersama | Berisi seluruh modul |
 
-### Pembagian branch
+Ketiga pull request digabungkan pada 25 Desember 2026 (UTC). Lihat [riwayat commit](https://github.com/ikhsanyusuf777/PREDECT-ID-AI2026/commits/main/).
 
-| Branch | Penanggung jawab |
+## Status verifikasi reproduktibilitas
+
+Pemeriksaan 29 Desember 2026 dilakukan pada salinan lokal paket proyek. Hash Git blob kode Python, notebook, dependensi dan berkas hasil yang diperiksa cocok dengan versi di `main`. CSV hasil penelitian tidak diubah.
+
+| Pemeriksaan | Hasil |
 | --- | --- |
-| `data-baseline` | Alam Firmansyah |
-| `model-indobert` | Ikhsan Yusuf Hidayat |
-| `evaluasi-dokumentasi` | Yoga Putra Aditama |
-| `main` | Integrasi bersama melalui pull request |
+| `python verify.py` | Lulus: 23.700 prediksi, 30 kombinasi tugas/model/seed, 10 ringkasan dan 6 selisih cocok |
+| `python audit_paper.py` | Berjalan hingga selesai, menampilkan audit angka dari arsip |
+| Kompilasi sintaks Python dan `python run.py --help` | Lulus |
+| Uji sintetis duplikasi teks dan batch F1/bootstrap | Lulus 2/2 |
+| `python run.py all` | Terhenti pada tahap unduhan Kaggle akibat kegagalan DNS lingkungan pengujian |
+| Suite unittest lengkap dan pelatihan ulang | Belum diverifikasi; memerlukan dataset, dependensi dan akses unduhan model |
 
-Setiap anggota melakukan commit melalui akun masing-masing sesuai pekerjaan nyata. Setelah perubahan ditinjau, gabungkan ketiga branch ke `main` dan uji program secara keseluruhan.
+Lingkungan pemeriksaan menggunakan Python 3.13.5 dan PyTorch CPU 2.10.0, tanpa Transformers dan GPU CUDA. Untuk reproduksi penuh gunakan Python 3.12 beserta dependensi sesuai `requirements.txt` atau notebook Colab dengan internet dan GPU jika tersedia. Verifikasi prediksi tersimpan bukan bukti pelatihan ulang berhasil.
 
-## Naskah dan pengumpulan
+## Panduan upload kontribusi ke GitHub (drag and drop)
 
-Paper IEEE, source LaTeX/Word, slide, laporan similarity, dan tanggapan peer review dikumpulkan terpisah sesuai ketentuan dosen. Lengkapi nomor kelompok, email, URL GitHub publik dan CRediT aktual pada paper. Pastikan PDF dan source konsisten, periksa similarity (maksimal 20% di luar daftar pustaka) dan tanggapi masukan peer review asli.
+Ketiga bagian sudah digabungkan. Panduan ini untuk perubahan selanjutnya; tidak perlu mengunggah ulang proyek yang sudah masuk ke `main`.
+
+1. Ekstrak paket proyek yang dibagi menjadi tiga folder anggota. Masing-masing anggota masuk ke akun GitHub sendiri dan membuka [repository kelompok](https://github.com/ikhsanyusuf777/PREDECT-ID-AI2026).
+2. Pilih branch kerja (buat branch baru dari `main` jika branch lama sudah dihapus), lalu klik **Add file → Upload files** pada root repository.
+3. Di File Explorer, buka folder bagian anggota masing-masing. Pilih file dan subfolder di dalamnya, kemudian **drag and drop** ke area **Drag files here to add them to your repository**. Jangan menyeret ZIP atau folder pembungkus nama anggota. Pertahankan struktur `src/`, `results/`, `data/`, `notebooks/` dan folder lainnya. Pastikan `.gitignore` ikut terunggah jika ada pada bagian anggota.
+4. Periksa daftar file sebelum commit. Jika `README.md` terbaru sudah berada di `main`, jangan menimpanya dengan versi lama dari paket anggota; gunakan versi terbaru ini saat integrasi.
+   Jika unggah folder gagal, buka folder tujuan di GitHub, klik **choose your files**, lalu pilih file satu per satu. Periksa lokasi file sebelum commit.
+5. Isi pesan commit sesuai perubahan yang benar-benar dilakukan, pilih **Commit directly to the [nama branch] branch** bila diizinkan, lalu klik **Commit changes**. Jika commit langsung dibatasi, ikuti alur pull request yang ditawarkan GitHub.
+6. Untuk perubahan berikutnya, setelah memeriksa kontribusi, buka pull request dengan `main` sebagai base dan branch anggota sebagai compare. Tinjau perubahan, gabungkan secara bertahap, selesaikan konflik jika ada, lalu verifikasi proyek lengkap.
+
+## Berkas pengumpulan final
+
+Dokumen pendukung tersedia di folder [`pengumpulan/`](pengumpulan/). Berikut status berdasarkan pemeriksaan branch `main` pada 29 Desember 2026. Berkas yang belum tersedia tidak dinyatakan selesai.
+
+| Berkas | Tautan / status |
+| --- | --- |
+| Paper IEEE (PDF revisi) | [Paper_PRDECT_ID_IEEE_Revisi.pdf](pengumpulan/Paper_PRDECT_ID_IEEE_Revisi.pdf) — tersedia |
+| Source LaTeX | [paper.tex](pengumpulan/paper.tex) — tersedia beserta file pendukung di folder yang sama |
+| Repositori kode publik | [PREDECT-ID-AI2026](https://github.com/ikhsanyusuf777/PREDECT-ID-AI2026) — tersedia |
+| Slide presentasi | [Presentasi_PRDECT_ID_Revisi.pptx](pengumpulan/Presentasi_PRDECT_ID_Revisi.pptx) — tersedia |
+| Hasil peer review kelompok lain (BN dan MLP untuk diabetes) | [Peer_Review_Riset_Mini_Diabetes_BN_MLP.pdf](pengumpulan/Peer_Review_Riset_Mini_Diabetes_BN_MLP.pdf) — tersedia, konfirmasi bersama kelompok penelaah |
+| Laporan similarity resmi (Turnitin atau setara) | Belum tersedia; maksimal 20% di luar daftar pustaka |
+| Tanggapan terhadap peer review paper PRDECT-ID | Belum tersedia di repositori; siapkan berdasarkan masukan asli reviewer, maksimal satu halaman |
+
+### Kompilasi source paper
+
+Unduh ZIP repositori, ekstrak, lalu gunakan isi folder `pengumpulan/` untuk proyek LaTeX/Overleaf. Jadikan `paper.tex` sebagai dokumen utama, bersama `abstract.tex`, `identitas.tex`, `results.tex`, `references.tex`, `IEEEtran.cls`, dan `cm_Emotion.pdf`. Source sudah tersedia di GitHub; kompilasi ulang dari salinan unggahan terbaru belum diuji. Pastikan PDF yang dikumpulkan sesuai source final.
+
+### Checklist sebelum pengumpulan kepada dosen
+
+- [x] Kode, hasil eksperimen dan notebook tersedia pada repositori publik.
+- [x] Kontribusi ketiga branch telah digabungkan ke `main`.
+- [x] Paper PDF, source LaTeX, slide dan hasil peer review kelompok lain tersedia.
+- [x] Audit prediksi tersimpan berhasil pada salinan lokal dengan file penelitian yang cocok dengan GitHub.
+- [ ] Sesuaikan nama PDF pengumpulan menjadi `AI2026_Kelompok<No>_<JudulSingkat>.pdf` menggunakan nomor kelompok yang benar.
+- [ ] Konfirmasi identitas penulis dan CRediT berdasarkan kontribusi nyata setiap anggota.
+- [ ] Verifikasi pelatihan ulang dari awal sampai akhir dan pengujian lengkap.
+- [ ] Siapkan laporan similarity resmi dengan hasil maksimal 20% di luar daftar pustaka.
+- [ ] Lengkapi tanggapan atas komentar peer reviewer asli, maksimal satu halaman.
+
+Hasil peer review yang dibuat kelompok ini terhadap kelompok lain berbeda dari tanggapan atas review yang diterima kelompok ini. Jangan menggunakan draf internal sebagai pengganti masukan reviewer asli. Berkas final diserahkan melalui kanal pengumpulan yang ditentukan dosen; unggahan di GitHub tidak menggantikan proses tersebut. Lihat [ketentuan tugas](docs/Ketentuan_Tugas.md) untuk detail.
 
 ## Pengungkapan AI
 
