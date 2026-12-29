@@ -1,0 +1,164 @@
+% !TeX program = pdflatex
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\urlstyle{same}
+\newcommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\MF}{\mbox{macro-F1}}
+\newcommand{\nama}{\rule{38mm}{0.3pt}}
+\input{identitas}
+\begin{document}
+\title{Klasifikasi Emosi dan Sentimen Ulasan Produk Tokopedia: Perbandingan IndoBERT dan Naive Bayes + TF-IDF pada Dataset PRDECT-ID}
+\author{\penulis}
+\maketitle
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\begin{IEEEkeywords}
+emotion classification, sentiment analysis, Indonesian product reviews, IndoBERT, Naive Bayes, TF-IDF
+\end{IEEEkeywords}
+
+\section{Introduction}
+Pembeli dapat menyampaikan rasa khawatir, kecewa, atau marah ketika barang yang diterima bermasalah. Ketiga reaksi itu dapat memiliki sentimen negatif yang sama. Jika sebuah sistem hanya mengenali polaritas, pengelola layanan belum mengetahui reaksi mana yang tercermin dalam tulisan pembeli. Perbedaan tingkat perincian ini dapat diuji pada PRDECT-ID. Sutoyo dkk.~\cite{sutoyo} menghimpun 5.400 ulasan Tokopedia dari 29 kategori produk. Salinan Kaggle yang digunakan di sini~\cite{kaggle} merujuk ke arsip asli di Mendeley Data~\cite{original} dan menyediakan label emosi serta sentimen untuk setiap ulasan.
+
+Dalam perkembangan pemrosesan bahasa alami, pengklasifikasi probabilistik berbasis frekuensi memberi cara sederhana untuk menghitung bukti leksikal. Model bahasa pralatih seperti BERT~\cite{bert} kemudian memungkinkan representasi setiap token bergantung pada konteks di kedua sisinya. Untuk bahasa Indonesia, IndoNLU~\cite{nlu} dan IndoLEM~\cite{lem} menyediakan model yang sama-sama bernama IndoBERT. Keduanya memiliki sumber prapelatihan dan kosakata masing-masing. Nama yang sama belum menjamin perilaku yang sama saat model menerima ulasan informal.
+
+Penelitian ini memandang pengklasifikasi sebagai agen yang menerima teks dan mengeluarkan label. Dalam kerangka \emph{performance measure, environment, actuators, sensors} (PEAS), kinerja agen bergantung pada kecocokan keputusan dengan anotasi. Pembeli tidak memberikan umpan balik selama prediksi. Karena teks hanya mengungkap sebagian keadaan pembeli, sasaran yang terukur adalah label anotasi.
+
+Pertanyaan penelitian mencakup besar selisih \MF{} setiap varian IndoBERT terhadap Multinomial Naive Bayes (NB), ketidakpastian selisih tersebut, perbandingan kedua varian, serta karakteristik ulasan yang paling sering salah diklasifikasikan. Kontribusi penelitian ini meliputi tiga hal.
+\begin{enumerate}
+\item Membandingkan empat pengklasifikasi pada dua target dengan indeks uji yang sama setelah audit duplikasi dan konflik anotasi.
+\item Mengukur selisih \MF{} berpasangan dengan mempertahankan keterkaitan prediksi tiga pengulangan pada ulasan yang sama.
+\item Memisahkan kesalahan emosi yang mempertahankan polaritas dari kesalahan yang mengubah polaritas, lalu memeriksa pengaruh bigram dan pola kesalahan pada subkelompok ulasan.
+\end{enumerate}
+
+\section{Related Work}
+\subsection{Fitur leksikal dan pengklasifikasi klasik}
+Pang dkk.~\cite{pang} menilai Naive Bayes dan pengklasifikasi lain dalam pengenalan sentimen ulasan film. Wang dan Manning~\cite{wang} menunjukkan bahwa manfaat bigram bergantung pada tugas. Dua temuan ini mendorong penggunaan pembanding leksikal yang dapat membedakan kata tunggal dari frasa lokal. Sebagai ilustrasi, bigram \emph{tidak sesuai} menyimpan urutan negasi dan kata yang diterangkannya. Unigram hanya mencatat kedua kata secara terpisah.
+
+Pada ulasan Tokopedia, Hadiwijaya dkk.~\cite{hadi} membandingkan representasi TF-IDF dan Word2Vec dengan pengklasifikasi linear serta mengevaluasi IndoBERT untuk sentimen. Perbandingan mereka memperlihatkan pentingnya membedakan presisi dari ukuran gabungan. Di sini regresi logistik (LR) memakai matriks TF-IDF yang sama dengan NB. Dengan demikian, perubahan hasil antara keduanya dapat diperiksa tanpa mengubah kosakata.
+
+\subsection{Representasi kontekstual dalam ulasan Indonesia}
+Ariyanto dkk.~\cite{ari} memanfaatkan representasi kontekstual untuk klasifikasi emosi PRDECT-ID dengan pohon keputusan, Naive Bayes, dan tetangga terdekat. Kastomo Putro dan Ardiansyah~\cite{putro} mempertahankan regresi logistik sambil membandingkan TF-IDF dan Sentence-IndoBERT. Mereka melaporkan 5.261 ulasan setelah audit serta pembagian 70/15/15. Kesamaan ukuran dan rasio dengan penelitian ini tidak menjamin kesamaan anggota set uji.
+
+Christian dkk.~\cite{chris} melaporkan akurasi emosi 80\% untuk IndoBERT setelah augmentasi dan penalaan dalam sebuah pracetak. Angka tersebut memiliki konteks eksperimen sendiri. Penelitian ini menggunakan data tanpa augmentasi dan mengutamakan \MF{}, sehingga angka akurasi tersebut tidak dapat dipakai sebagai pembanding langsung. Nusantara dan Dewi~\cite{lingga} menguji gabungan teks serta metadata dengan validasi berdasarkan kelompok produk. Temuan mereka menekankan bahwa evaluasi ulasan baru dan evaluasi produk baru merupakan dua pertanyaan berbeda.
+
+\subsection{Posisi penelitian}
+Kajian ini menyandingkan dua pendekatan leksikal dan dua model pralatih pada dua tingkat label. NB menjadi acuan utama sesuai rancangan awal. LR membantu menilai apakah perubahan pengklasifikasi linear saja sudah mengubah hasil. Adaptasi kedua IndoBERT menggunakan kapasitas pelatihan yang sama. Pengujian statistik mempertahankan pasangan prediksi, sedangkan audit kesalahan menilai perbedaan antara pengenalan polaritas dan pembedaan emosi di dalam satu polaritas.
+
+\section{Methodology}
+\subsection{Data, lisensi, dan audit teks}
+Sumber utama ialah unggahan Jocelyn Dumlao versi 1 di Kaggle~\cite{kaggle}. Metadata unggahan mencantumkan CC0. Arsip sumber oleh Sutoyo dkk.~\cite{original} mencantumkan CC BY 4.0. Kami mencatat kedua keterangan secara terpisah, mempertahankan atribusi dan mendokumentasikan transformasi data. Repositori kerja menyimpan indeks baris, kode, dan hasil turunan. Isi ulasan mentah tidak disertakan dalam keluaran publik yang disiapkan.
+
+Berkas mentah berisi 11 kolom tanpa nilai kosong. Satu-satunya masukan prediktif ialah \emph{Customer Review}. Dua kolom target adalah \emph{Emotion} dan \emph{Sentiment}. Kategori, nama produk, lokasi, harga, peringkat umum, jumlah terjual, jumlah ulasan, dan peringkat pelanggan tidak masuk ke model. Peringkat pelanggan dan nama produk dipakai secara terpisah untuk audit kesalahan.
+
+Dari 5.400 baris, terdapat 5.305 teks mentah unik. Normalisasi Unicode NFKC, penyeragaman kapitalisasi dengan \emph{casefold}, serta pemadatan spasi menghasilkan 5.288 teks unik. Semua 57 baris dari 27 kelompok yang memiliki label bertentangan pada salah satu target dikeluarkan. Untuk kelompok yang konsisten, baris pertama dipertahankan dan 82 salinan berlebih dibuang. Aturan ini mencegah teks identik setelah normalisasi muncul pada dua bagian data. Tabel~\ref{tab:data} merangkum komposisi sebelum dan sesudah audit.
+
+\begin{table}[t]
+\caption{Sebaran label sebelum dan sesudah audit teks}
+\label{tab:data}\centering\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Label & Awal & Bersih & Latih & Validasi & Uji\\\midrule
+Anger & 699 & 664 & 464 & 100 & 100\\
+Fear & 920 & 890 & 623 & 133 & 134\\
+Happy & 1770 & 1746 & 1222 & 262 & 262\\
+Love & 809 & 793 & 555 & 119 & 119\\
+Sadness & 1202 & 1168 & 818 & 175 & 175\\\midrule
+Negative & 2821 & 2722 & 1905 & 408 & 409\\
+Positive & 2579 & 2539 & 1777 & 381 & 381\\\midrule
+Ulasan$^\ast$ & 5400 & 5261 & 3682 & 789 & 790\\
+\bottomrule
+\end{tabular}
+\parbox{.97\columnwidth}{\scriptsize $^\ast$Kolom awal menghitung semua baris mentah. Setiap ulasan memiliki dua label sehingga total kedua tugas tidak dijumlahkan.}
+\end{table}
+
+Label \emph{Happy} dan \emph{Love} selalu berpasangan dengan \emph{Positive}. Sebaliknya, \emph{Anger}, \emph{Fear}, dan \emph{Sadness} selalu berpasangan dengan \emph{Negative}. Keterkaitan sempurna ini membuat label emosi menjadi jalan pintas untuk menebak sentimen. Untuk menghindarinya, setiap tugas dilatih sendiri dan tidak menerima label maupun prediksi tugas lainnya.
+
+\subsection{Formulasi agen}
+Misalkan $x_i$ adalah teks ke-$i$ dan $y_i^{(t)}$ label tugas $t$. Agen menghasilkan satu keputusan per tugas,
+\begin{equation}
+\hat y_i^{(t)}=\arg\max_{c\in\mathcal{Y}_t} s^{(t)}_c(x_i),
+\end{equation}
+dengan $|\mathcal{Y}_t|=5$ untuk emosi dan 2 untuk sentimen. Skor $s_c$ dapat berupa log-posterior atau logit. Tabel~\ref{tab:peas} menghubungkan formulasi tersebut dengan PEAS.
+
+\begin{table}[t]
+\caption{PEAS untuk agen klasifikasi ulasan}
+\label{tab:peas}\centering\footnotesize
+\begin{tabular}{@{}p{.23\columnwidth}p{.69\columnwidth}@{}}\toprule
+Komponen & Operasionalisasi\\\midrule
+\emph{Performance} & \MF{} per tugas, akurasi, dan F1 per kelas.\\
+\emph{Environment} & Ulasan Tokopedia berbahasa Indonesia pada 29 kategori produk.\\
+\emph{Actuators} & Keluaran digital berupa satu label emosi atau sentimen menurut tugas.\\
+\emph{Sensors} & Teks ulasan yang dikodekan sebagai fitur leksikal atau token subkata.\\\bottomrule
+\end{tabular}
+\end{table}
+
+Lingkungan bersifat episodik karena keputusan tidak mengubah ulasan berikutnya, statis selama inferensi, diskret pada ruang tindakan, dan beragen tunggal. Teks tersedia seluruhnya, tetapi konteks transaksi dan maksud pembeli hanya teramati sebagian. Hubungan antara teks dan anotasi mengandung ketidakpastian. Untuk bobot tetap, inferensi dengan \emph{dropout} nonaktif memilih label secara deterministik dalam kondisi komputasi yang sama.
+
+\subsection{Naive Bayes dan regresi logistik}
+Model klasik membentuk unigram serta bigram dari token kata, termasuk token satu karakter. Kami mempertahankan kata negasi dan tidak melakukan stemming. Untuk frekuensi positif $f_{ij}$, bobot istilah $j$ dalam ulasan $i$ sebelum normalisasi $L_2$ adalah
+\begin{equation}
+v_{ij}=(1+\ln f_{ij})\left(1+\ln\frac{1+N}{1+d_j}\right),
+\end{equation}
+dengan $N$ jumlah teks latih dan $d_j$ jumlah teks latih yang memuat $j$. Bobot istilah yang tidak muncul adalah nol. Kosakata dan frekuensi dokumen selalu dipelajari dari data latih.
+
+Untuk vektor ternormalisasi $\mathbf{x}$, NB menggabungkan prior empiris $\pi_c$ dan bobot kelas dengan penghalusan $\alpha$,
+\begin{equation}
+s_c=\ln\pi_c+\sum_j x_j\ln\frac{M_{cj}+\alpha}
+{\sum_k M_{ck}+\alpha|V|},
+\end{equation}
+dengan $M_{cj}$ jumlah bobot fitur $j$ pada data latih kelas $c$ dan $|V|$ ukuran kosakata. Penggunaan TF-IDF merupakan perluasan praktis dari hitungan multinomial ke bobot nonnegatif. Ketergantungan antara unigram dan bigram dapat melanggar asumsi independensi bersyarat NB. LR mempelajari bobot diskriminatif dengan regularisasi $L_2$, menggunakan sigmoid untuk target biner dan \emph{softmax} untuk target multikelas. Sebagai ablasi, kami mengulang penalaan NB hanya dengan unigram.
+
+\subsection{Adaptasi dua IndoBERT}
+Kami menggunakan dua model beserta tokenizer masing-masing, yaitu \href{https://huggingface.co/indobenchmark/indobert-base-p1}{IndoBenchmark IndoBERT Base P1} (P1) dan \href{https://huggingface.co/indolem/indobert-base-uncased}{IndoLEM IndoBERT Base Uncased} (LEM). Kode mengunci revisi kedua model. Masukan dibatasi hingga 96 token termasuk token khusus dengan \emph{padding} dinamis. Teks panjang dipotong di sisi kanan. Kami membekukan embedding, sebelas blok awal, dan atensi blok ke-12. Bagian beku bekerja dalam modus evaluasi sehingga representasi tiap ulasan dapat dihitung sekali tanpa label dan dipakai ulang untuk kedua tugas. Penghitungan ini tidak mengestimasi statistik dari kumpulan data uji.
+
+Misalkan $H$ adalah keluaran atensi setelah residual dan normalisasi pada blok terakhir. Kami memilih dua vektor 768 dimensi, yaitu token \texttt{[CLS]} dan rata-rata baris $H$ untuk seluruh token nonpadding, termasuk token khusus. Rata-rata dihitung \emph{sebelum} jaringan umpan maju terakhir. Kedua vektor memakai transformasi yang sama. Untuk setiap vektor $h$, tetapkan $z=\mathrm{GELU}(W_1h+b_1)$. Proyeksi kedua menggunakan adaptasi berpangkat rendah (LoRA)~\cite{lora},
+\begin{align}
+u &= W_2 z+b_2+(\lambda/r)BAz,\\
+q(h)&=\mathrm{LayerNorm}(h+\mathrm{Dropout}(u)).
+\end{align}
+Bobot pralatih $W_1,W_2$ dan biasnya tetap. Matriks $A\in\mathbb{R}^{r\times3072}$ dan $B\in\mathbb{R}^{768\times r}$ dilatih dengan $r=16$, $\lambda=32$, dan $B$ berawal dari nol. Adaptasi ini mengubah proyeksi efektif pada lapisan terakhir. Kami juga melatih parameter normalisasi akhir dan kepala klasifikasi linear yang menerima gabungan dua vektor $q(h)$ berdimensi total 1.536. Fungsi rugi yang diminimalkan adalah entropi silang tanpa pembobotan kelas.
+
+\section{Experimental Setup}
+\subsection{Pembagian data dan pemilihan model}
+Pengacakan terstratifikasi memakai pasangan label emosi dan sentimen. Seed 1347 mengunci 790 ulasan uji. Dari 4.471 ulasan sisanya, masing-masing seed 17, 42, dan 71 membentuk 3.682 ulasan latih dan 789 validasi, sehingga rasionya mendekati 70/15/15. Setiap model menerima indeks yang sama pada satu pengulangan. Variasi pada NB dan LR berasal terutama dari pembagian ulang data latih dan validasi. Pada IndoBERT, seed juga mengendalikan inisialisasi, urutan minibatch, dan \emph{dropout}.
+
+Tabel~\ref{tab:setup} mencantumkan parameter yang digunakan. Setiap kombinasi model, tugas, dan seed memilih kandidat dengan \MF{} validasi tertinggi. Jika dua kandidat seri, kandidat pertama dipilih. Model terpilih memprediksi set uji tanpa penalaan lanjutan. Tidak ada penggabungan ulang data validasi dengan data latih.
+
+\begin{table}[t]
+\caption{Konfigurasi pelatihan dan penalaan}
+\label{tab:setup}\centering\footnotesize
+\begin{tabular}{@{}p{.30\columnwidth}p{.62\columnwidth}@{}}\toprule
+Komponen & Nilai\\\midrule
+NB, termasuk ablasi & $\alpha\in\{0.01,0.1,0.5,1\}$\\
+LR & $C\in\{0.5,1,4,10\}$, L-BFGS, maksimum 1.000 iterasi\\
+IndoBERT & 6 epoch, batch 64, \emph{dropout} 0,1, norma gradien maksimum 1\\
+AdamW & Laju $10^{-3}$ untuk LoRA dan normalisasi, $5\times10^{-4}$ untuk kepala, peluruhan bobot 0,01\\
+Parameter dilatih & 70.661 untuk emosi dan 66.050 untuk sentimen per varian\\\bottomrule
+\end{tabular}
+\end{table}
+
+Implementasi berjalan pada CPU Intel Xeon Platinum 8573C tanpa GPU dengan Python 3.12, PyTorch 2.8.0, Transformers 4.57.3, serta scikit-learn 1.8.0. Penyimpanan sementara representasi beku mengurangi penghitungan berulang tanpa berbagi bobot hasil pelatihan antartugas.
+
+\subsection{Metrik dan ketidakpastian}
+Untuk $K$ kelas, metrik primer adalah
+\begin{equation}
+\mathrm{Macro\text{-}F1}=\frac{1}{K}\sum_{c=1}^K
+\frac{2TP_c}{2TP_c+FP_c+FN_c}.
+\end{equation}
+Setiap kelas memiliki bobot sama walaupun frekuensi \emph{Happy} melebihi dua kali frekuensi \emph{Anger}. Akurasi mengukur bagian keputusan yang benar pada distribusi uji aktual. Kami melaporkan rata-rata dan simpangan baku sampel ($n-1$) untuk tiga pengulangan. Karena set uji tetap, simpangan baku ini mencerminkan variasi pelatihan dan pembagian data pengembangan.
+
+Pemilihan uji mengikuti pertimbangan satuan observasi dan metrik dalam evaluasi NLP~\cite{dror}. Untuk setiap tugas kami menetapkan tiga kontras, yaitu P1 terhadap NB, LEM terhadap NB, dan P1 terhadap LEM. Statistik $\Delta$ adalah rata-rata selisih \MF{} tiga seed. Setiap replikasi \emph{bootstrap} mengambil 790 indeks dengan pengembalian. Indeks yang sama berlaku untuk seluruh model dan seed. Dengan demikian, satu ulasan yang diprediksi tiga kali tetap menjadi satu unit pengambilan sampel.
+
+Sebanyak 10.000 replikasi dengan seed 202612 menghasilkan interval persentil 95\% per kontras. Nilai $p$ dua sisi dihitung dari proporsi $|\Delta^\ast-\Delta|\geq|\Delta|$ dengan tambahan satu pada pembilang dan penyebut. Keputusan menggunakan koreksi Bonferroni atas enam kontras pada taraf keluarga 0,05. Interval 95\% yang ditampilkan adalah interval marginal. LR dan ablasi dianalisis secara deskriptif.
+
+\input{results}
+\section*{Acknowledgment}
+ChatGPT (OpenAI) membantu menyusun dan menjalankan kode, menelusuri sumber, menyusun draf, menyunting bahasa, dan menata dokumen. Claude (Anthropic) membantu memeriksa kelengkapan berkas dan memasukkan identitas penulis. Angka eksperimen dihitung dari prediksi tersimpan. Verifikasi isi dan persetujuan naskah akhir menjadi tanggung jawab penulis. Kode dan petunjuk reproduksi tersedia pada repositori publik: \tautankode.
+
+\section*{Author Contributions}
+\kontribusi
+\input{references}
+\end{document}
