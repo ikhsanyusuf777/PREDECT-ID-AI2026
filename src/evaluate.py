@@ -5,7 +5,7 @@ from sklearn.metrics import confusion_matrix, f1_score, accuracy_score
 from .data import OUT, LABELS, SEEDS, TEXT, load_raw, clean, split
 
 METHODS=['NB','LR','P1','LEM','NB_uni']
-CONTRASTS=[('P1','NB'),('LEM','NB'),('P1','LEM')]
+CONTRASTS=[('P1','NB'),('LEM','NB'),('P1','LEM'),('P1','LR')]
 B=10000
 BOOT_SEED=202612
 SLANG=r'\b(?:gak|ga|ngga|nggak|gk|tdk|bgt|banget|yg|dgn|bkn|udah|udh|blm|jgn|sm|gitu|brg|dr|aja|trus)\b'
@@ -83,7 +83,7 @@ def bootstrap(p,reps=B):
         ids={v:i for i,v in enumerate(labs)}
         k=len(labs)
         codes={}
-        for m in ('NB','P1','LEM'):
+        for m in ('NB','P1','LEM','LR'):
             pred=a[a.method==m].pivot(index='row_id',columns='seed',values='predicted').loc[y.index,SEEDS]
             codes[m]=[k*y.map(ids).to_numpy()+pred[s].map(ids).to_numpy() for s in SEEDS]
         vals={m:[] for m in codes}

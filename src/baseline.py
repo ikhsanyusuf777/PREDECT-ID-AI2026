@@ -9,7 +9,11 @@ from sklearn.metrics import f1_score
 from threadpoolctl import threadpool_limits
 from .data import SEEDS,OUT,LABELS,TEXT,load_raw,clean,split
 
-GRIDS={'NB':[0.01,0.1,0.5,1.0], 'LR':[0.5,1.,4.,10.], 'NB_uni':[0.01,0.1,0.5,1.]}
+GRIDS = {
+    'NB': [0.001, 0.005, 0.01, 0.1, 0.5, 1.0, 2.0, 5.0],
+    'LR': [0.1, 0.5, 1.0, 4.0, 10.0, 20.0, 50.0, 100.0],
+    'NB_uni': [0.001, 0.005, 0.01, 0.1, 0.5, 1.0, 2.0, 5.0]
+}
 
 def chosen(values):
     # In case of a tie the first candidate is selected.

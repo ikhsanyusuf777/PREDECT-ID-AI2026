@@ -5,6 +5,8 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{url}
 \urlstyle{same}
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\figurename}{Gambar}
 \newcommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
 \newcommand{\MF}{\mbox{macro-F1}}
 \newcommand{\nama}{\rule{38mm}{0.3pt}}
@@ -43,10 +45,10 @@ Pada ulasan Tokopedia, Hadiwijaya dkk.~\cite{hadi} membandingkan representasi TF
 \subsection{Representasi kontekstual dalam ulasan Indonesia}
 Ariyanto dkk.~\cite{ari} memanfaatkan representasi kontekstual untuk klasifikasi emosi PRDECT-ID dengan pohon keputusan, Naive Bayes, dan tetangga terdekat. Kastomo Putro dan Ardiansyah~\cite{putro} mempertahankan regresi logistik sambil membandingkan TF-IDF dan Sentence-IndoBERT. Mereka melaporkan 5.261 ulasan setelah audit serta pembagian 70/15/15. Kesamaan ukuran dan rasio dengan penelitian ini tidak menjamin kesamaan anggota set uji.
 
-Christian dkk.~\cite{chris} melaporkan akurasi emosi 80\% untuk IndoBERT setelah augmentasi dan penalaan dalam sebuah pracetak. Angka tersebut memiliki konteks eksperimen sendiri. Penelitian ini menggunakan data tanpa augmentasi dan mengutamakan \MF{}, sehingga angka akurasi tersebut tidak dapat dipakai sebagai pembanding langsung. Nusantara dan Dewi~\cite{lingga} menguji gabungan teks serta metadata dengan validasi berdasarkan kelompok produk. Temuan mereka menekankan bahwa evaluasi ulasan baru dan evaluasi produk baru merupakan dua pertanyaan berbeda.
+Christian dkk.~\cite{chris} melaporkan akurasi emosi 80\% untuk IndoBERT setelah augmentasi dan penalaan. Angka tersebut memiliki konteks eksperimen sendiri. Penelitian ini menggunakan data tanpa augmentasi dan mengutamakan \MF{}, sehingga angka akurasi tersebut tidak dapat dipakai sebagai pembanding langsung. Nusantara dan Dewi~\cite{lingga} menguji gabungan teks serta metadata dengan validasi berdasarkan kelompok produk. Temuan mereka menekankan bahwa evaluasi ulasan baru dan evaluasi produk baru merupakan dua pertanyaan berbeda.
 
 \subsection{Posisi penelitian}
-Kajian ini menyandingkan dua pendekatan leksikal dan dua model pralatih pada dua tingkat label. NB menjadi acuan utama sesuai rancangan awal. LR membantu menilai apakah perubahan pengklasifikasi linear saja sudah mengubah hasil. Adaptasi kedua IndoBERT menggunakan kapasitas pelatihan yang sama. Pengujian statistik mempertahankan pasangan prediksi, sedangkan audit kesalahan menilai perbedaan antara pengenalan polaritas dan pembedaan emosi di dalam satu polaritas.
+Kajian ini menyandingkan dua pendekatan leksikal dan dua model pralatih pada dua tingkat label. NB menjadi acuan utama sesuai rancangan awal. Berbeda dari studi berbasis kelompok produk dan metadata, kajian ini membatasi masukan pada teks, menguji dua target dan mengaudit kesalahan dalam satu polaritas secara berpasangan. LR menjadi pembanding tambahan. Adaptasi kedua IndoBERT menggunakan kapasitas pelatihan yang sama. Pengujian statistik mempertahankan pasangan prediksi, sedangkan audit kesalahan menilai perbedaan antara pengenalan polaritas dan pembedaan emosi di dalam satu polaritas.
 
 \section{Methodology}
 \subsection{Data, lisensi, dan audit teks}
@@ -132,15 +134,15 @@ Tabel~\ref{tab:setup} mencantumkan parameter yang digunakan. Setiap kombinasi mo
 \label{tab:setup}\centering\footnotesize
 \begin{tabular}{@{}p{.30\columnwidth}p{.62\columnwidth}@{}}\toprule
 Komponen & Nilai\\\midrule
-NB, termasuk ablasi & $\alpha\in\{0.01,0.1,0.5,1\}$\\
-LR & $C\in\{0.5,1,4,10\}$, L-BFGS, maksimum 1.000 iterasi\\
-IndoBERT & 6 epoch, batch 64, \emph{dropout} 0,1, norma gradien maksimum 1\\
+NB, termasuk ablasi & $\alpha$: 0,001; 0,005; 0,01; 0,1; 0,5; 1; 2; 5\\
+LR & $C$: 0,1; 0,5; 1; 4; 10; 20; 50; 100, L-BFGS, maksimum 1.000 iterasi\\
+IndoBERT & Maks. 12 epoch, batch 64, \emph{dropout} 0,1, norma gradien maksimum 1\\
 AdamW & Laju $10^{-3}$ untuk LoRA dan normalisasi, $5\times10^{-4}$ untuk kepala, peluruhan bobot 0,01\\
 Parameter dilatih & 70.661 untuk emosi dan 66.050 untuk sentimen per varian\\\bottomrule
 \end{tabular}
 \end{table}
 
-Implementasi berjalan pada CPU Intel Xeon Platinum 8573C tanpa GPU dengan Python 3.12, PyTorch 2.8.0, Transformers 4.57.3, serta scikit-learn 1.8.0. Penyimpanan sementara representasi beku mengurangi penghitungan berulang tanpa berbagi bobot hasil pelatihan antartugas.
+Eksperimen revisi berjalan pada Windows 11, NVIDIA GeForce RTX 5050 Laptop GPU (CUDA), Python 3.12.16, PyTorch 2.8.0+cu128, Transformers 4.57.3, serta scikit-learn 1.8.0; kedua encoder menggunakan enam thread. Konfigurasi awal 6 epoch diuji ulang pada GPU, dilanjutkan batas 12 epoch dan perluasan kisi baseline. Penyimpanan sementara representasi beku mengurangi penghitungan berulang tanpa berbagi bobot hasil pelatihan antartugas.
 
 \subsection{Metrik dan ketidakpastian}
 Untuk $K$ kelas, metrik primer adalah
@@ -150,9 +152,9 @@ Untuk $K$ kelas, metrik primer adalah
 \end{equation}
 Setiap kelas memiliki bobot sama walaupun frekuensi \emph{Happy} melebihi dua kali frekuensi \emph{Anger}. Akurasi mengukur bagian keputusan yang benar pada distribusi uji aktual. Kami melaporkan rata-rata dan simpangan baku sampel ($n-1$) untuk tiga pengulangan. Karena set uji tetap, simpangan baku ini mencerminkan variasi pelatihan dan pembagian data pengembangan.
 
-Pemilihan uji mengikuti pertimbangan satuan observasi dan metrik dalam evaluasi NLP~\cite{dror}. Untuk setiap tugas kami menetapkan tiga kontras, yaitu P1 terhadap NB, LEM terhadap NB, dan P1 terhadap LEM. Statistik $\Delta$ adalah rata-rata selisih \MF{} tiga seed. Setiap replikasi \emph{bootstrap} mengambil 790 indeks dengan pengembalian. Indeks yang sama berlaku untuk seluruh model dan seed. Dengan demikian, satu ulasan yang diprediksi tiga kali tetap menjadi satu unit pengambilan sampel.
+Pemilihan uji mengikuti pertimbangan satuan observasi dan metrik dalam evaluasi NLP~\cite{dror}. Tiga kontras awal per tugas adalah P1 terhadap NB, LEM terhadap NB, dan P1 terhadap LEM. Setelah peer review, P1 terhadap LR ditambahkan sebagai analisis eksploratif. Statistik $\Delta$ adalah rata-rata selisih \MF{} tiga seed. Setiap replikasi \emph{bootstrap} mengambil 790 indeks dengan pengembalian. Indeks yang sama berlaku untuk seluruh model dan seed. Dengan demikian, satu ulasan yang diprediksi tiga kali tetap menjadi satu unit pengambilan sampel.
 
-Sebanyak 10.000 replikasi dengan seed 202612 menghasilkan interval persentil 95\% per kontras. Nilai $p$ dua sisi dihitung dari proporsi $|\Delta^\ast-\Delta|\geq|\Delta|$ dengan tambahan satu pada pembilang dan penyebut. Keputusan menggunakan koreksi Bonferroni atas enam kontras pada taraf keluarga 0,05. Interval 95\% yang ditampilkan adalah interval marginal. LR dan ablasi dianalisis secara deskriptif.
+Sebanyak 10.000 replikasi dengan seed 202612 menghasilkan interval persentil 95\% per kontras. Nilai $p$ dua sisi dihitung dari proporsi $|\Delta^\ast-\Delta|\geq|\Delta|$ dengan tambahan satu pada pembilang dan penyebut. Keputusan menggunakan koreksi Bonferroni atas delapan kontras pada taraf keluarga 0,05. Interval 95\% yang ditampilkan adalah interval marginal. Ablasi unigram dianalisis secara deskriptif.
 
 \input{results}
 \section*{Acknowledgment}

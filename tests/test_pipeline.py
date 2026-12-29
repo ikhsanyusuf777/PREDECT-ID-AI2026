@@ -66,16 +66,17 @@ class ResultTests(unittest.TestCase):
         self.assertEqual(len(self.p),23700)
         self.assertEqual(len(self.runs),30)
 
+   
     def test_choices_validation(self):
-        for name in ['baseline','P1','LEM']:
-            a=pd.read_csv(OUT/f'validation_{name}.csv')
-            for keys,g in a.groupby(['task','method','seed']):
-                self.assertEqual(len(g),4 if name=='baseline' else 6)
-                self.assertEqual(g.selected.sum(),1)
-                self.assertEqual(g[g.selected].index[0],g.validation_f1.idxmax())
-                if name!='baseline':
-                    self.assertEqual(g.trainable.nunique(),1)
-                    self.assertEqual(g.trainable.iloc[0],70661 if keys[0]=='Emotion' else 66050)
+        for name in ['baseline', 'P1', 'LEM']:
+            a = pd.read_csv(OUT/f'validation_{name}.csv')
+            for keys, g in a.groupby(['task', 'method', 'seed']):
+                self.assertEqual(len(g), 8 if name == 'baseline' else 12)
+                self.assertEqual(g.selected.sum(), 1)
+                self.assertEqual(g[g.selected].index[0], g.validation_f1.idxmax())
+                if name != 'baseline':
+                    self.assertEqual(g.trainable.nunique(), 1)
+                    self.assertEqual(g.trainable.iloc[0], 70661 if keys[0] == 'Emotion' else 66050)
 
     def test_metrics_and_counts(self):
         a=pd.read_csv(OUT/'summary.csv').set_index(['task','method'])
@@ -96,11 +97,11 @@ class ResultTests(unittest.TestCase):
     def test_paired_effects(self):
         b=pd.read_csv(OUT/'paired_bootstrap.csv')
         a=pd.read_csv(OUT/'summary.csv').set_index(['task','method'])
-        self.assertEqual(len(b),6)
+        self.assertEqual(len(b),8)
         for v in b.itertuples():
             self.assertEqual(v.replicates,10000)
             self.assertAlmostEqual(v.delta,a.loc[v.task,v.left].macro_f1_mean-a.loc[v.task,v.right].macro_f1_mean,places=12)
-            self.assertAlmostEqual(v.p_bonferroni,min(1,v.p_raw*6))
+            self.assertAlmostEqual(v.p_bonferroni,min(1,v.p_raw*8))
         same=self.p.copy()
         same['predicted']=same.actual
         test=bootstrap(same,reps=12)

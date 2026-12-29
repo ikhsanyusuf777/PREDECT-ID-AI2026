@@ -12,7 +12,7 @@ from .baseline import prediction
 from .features import MODELS,DEVICE
 
 # LoRA on the last FFN projection. Inputs use the same pretrained FFN.
-EPOCHS=6
+EPOCHS=12
 BATCH=64
 RANK=16
 ALPHA=32
