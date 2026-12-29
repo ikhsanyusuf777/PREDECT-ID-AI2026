@@ -281,3 +281,9 @@ Hasil peer review yang dibuat kelompok ini terhadap kelompok lain berbeda dari t
 ## Pengungkapan AI
 
 ChatGPT membantu pengembangan dan eksekusi kode, penelusuran sumber, penyiapan draf dan penyuntingan. Baca ulang setiap sumber yang dikutip, periksa interpretasi dengan keluaran eksperimen, dan laporkan kontribusi anggota sesuai pekerjaan aktual. Angka utama berasal dari CSV hasil pelatihan ulang lokal yang diberikan penulis; audit luring bukan pengganti pelatihan ulang.
+
+## Hasil Turnitin
+
+- Overall Similarity: 10%
+- Batas maksimal: 20%
+- [Laporan Similarity](pengumpulan/Similarity_Report_PRDECT_ID.pdf)
