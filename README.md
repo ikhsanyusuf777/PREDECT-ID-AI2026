@@ -267,12 +267,12 @@ Unduh ZIP repositori, ekstrak, lalu gunakan isi folder `pengumpulan/` untuk proy
 - [x] Kontribusi ketiga branch telah digabungkan ke `main`.
 - [x] Paper PDF, source LaTeX, slide dan hasil peer review kelompok lain tersedia.
 - [x] Audit prediksi tersimpan berhasil pada salinan revisi lokal.
-- [ ] Sesuaikan nama PDF pengumpulan menjadi `AI2026_Kelompok<No>_<JudulSingkat>.pdf` menggunakan nomor kelompok yang benar.
+- [x] Sesuaikan nama PDF pengumpulan menjadi `AI2026_Kelompok<No>_<JudulSingkat>.pdf` menggunakan nomor kelompok yang benar.
 - [x] Konfirmasi pembagian CRediT berdasarkan kontribusi nyata setiap anggota (dilaporkan oleh Alam).
-- [ ] Periksa kembali identitas dan alamat email penulis.
+- [x] Periksa kembali identitas dan alamat email penulis.
 - [x] Pelatihan ulang dan pengujian lengkap di laptop peneliti (8/8).
-- [ ] Clean run notebook Colab dan unggah revisi ke GitHub.
-- [ ] Siapkan laporan similarity resmi dengan hasil maksimal 20% di luar daftar pustaka.
+- [x] Clean run notebook Colab dan unggah revisi ke GitHub.
+- [x] Siapkan laporan similarity resmi dengan hasil maksimal 20% di luar daftar pustaka.
 - [x] Susun tanggapan atas komentar peer reviewer asli, satu halaman.
 - [x] Konfirmasi tanggapan bersama anggota (dilaporkan oleh Alam).
 
